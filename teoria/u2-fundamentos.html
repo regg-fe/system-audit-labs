@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U2 — Encargo de auditoría · Teoría</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="container">
+  <p class="kicker">Teoría · Unidad 2 · Auditoría de Sistemas</p>
+  <div class="notice"><p><strong>Teoría de apoyo a la Fase 2.</strong> Fundamentos para acompañar los laboratorios Docker Red/Blue del <a href="../index.html">catálogo</a>. Consignas socráticas: sin soluciones ni pasos de explotación.</p><p>El caso Páez es contexto ilustrativo; la práctica de Fase 2 se desarrolla en laboratorios Docker Red/Blue.</p></div>
+  <article class="prose" id="content"></article>
+  <footer class="muted">
+    <p>Uso didáctico y de referencia. Consignas socráticas: sin soluciones ni respuestas cerradas. Datos ficticios/anonimizados.</p>
+    <p><a href="../index.html">Volver al índice</a></p>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script type="text/plain" id="src"># Unidad 2 — Encargo de auditoría
+
+## Propósito de la unidad
+
+Entender **qué significa auditar** de verdad: sus tipos, sus roles, sus métodos y sus controles. Y, sobre todo, aprender **cómo arranca una auditoría**: desde un **encargo** que define el trabajo.
+
+Al terminar, podrás tomar un encargo, delimitar su **alcance**, fijar **objetivos y criterios**, y analizar un **proceso** construyendo su **matriz activo–amenaza–control**.
+
+---
+
+## 2.1 Conceptos básicos
+
+En la Unidad 1 entendiste *qué* es un ambiente, ahora entenderás *cómo se examina*.
+
+- **Auditar** es un examen **sistemático, independiente y documentado** que compara una **realidad** contra un **criterio**, con base en **evidencia**.
+- La auditoría **evalúa** controles, **detecta** riesgos y **propone** mejoras; **no arregla** (eso lo hace la organización).
+
+Vocabulario que usarás en **todo** informe:
+
+| Término | Qué es |
+|---------|--------|
+| **Activo** | Algo que tiene valor y hay que proteger (un sistema, un dato, un equipo) |
+| **Amenaza** | Lo que **puede** causar daño (un atacante, un fallo, un error) |
+| **Vulnerabilidad** | La **debilidad** que la amenaza puede aprovechar |
+| **Control** | Lo que **reduce** el riesgo (una barrera, un proceso, una configuración) |
+| **Riesgo** | La **probabilidad** de que la amenaza explote la vulnerabilidad × su **impacto** |
+| **Hallazgo** | Lo que encontraste y **puedes sustentar** con evidencia |
+| **Evidencia** | Lo que **respalda** un hallazgo (logs, capturas, salidas, configuraciones) |
+| **Criterio** | La **regla o estándar** contra el que comparas (una política, una norma, una buena práctica) |
+| **Materialidad** | Cuánto **importa** el hallazgo (no todo lo encontrado es igual de relevante) |
+
+```mermaid
+flowchart LR
+    A["⚠️ Amenaza"] -->|aprovecha| V["🕳️ Vulnerabilidad"]
+    V --> E["🚪 Exposición"]
+    E --> R["📊 Riesgo"]
+    R --> I["💥 Impacto"]
+    C["🛡️ Control"] -.->|mitiga| V
+```
+
+> **Riesgo ≈ probabilidad × impacto.** Un control no elimina la amenaza: **reduce** la probabilidad o el impacto.
+
+## 2.2 Tipos de auditoría
+
+Las auditorías se clasifican según **quién** las hace, **qué** revisan y **cuándo**.
+
+- **Según quién las realiza:**
+  - **Interna:** la hace personal de la propia organización.
+  - **Externa:** la hace un tercero **independiente** (más objetividad).
+- **Según qué revisan (objeto):**
+  - Financiera · de **sistemas / TI** · de **cumplimiento** · **forense** · de **seguridad** · de calidad · **integral**.
+- **Según cuándo:**
+  - **Previa** (*ex ante*) · **concurrente** (durante) · **posterior** (*ex post*).
+
+```mermaid
+flowchart TD
+    AU["🔍 Auditoría"] --> O["Según quién<br/>interna / externa"]
+    AU --> OB["Según qué (objeto)<br/>financiera · TI · cumplimiento<br/>forense · seguridad · calidad"]
+    AU --> M["Según cuándo<br/>previa · concurrente · posterior"]
+```
+
+> Nuestro curso es una auditoría **de sistemas / seguridad**, mayormente **interna** y **posterior**.
+
+## 2.3 Objetivos y roles
+
+- **Objetivos de una auditoría:** dar **aseguramiento**, **evaluar controles**, **detectar riesgos** y **proponer mejoras**.
+- **Roles:** quién hace qué y quién responde por qué.
+
+| Rol | Qué hace |
+|-----|----------|
+| **Auditor / equipo** | Revisa, prueba, documenta y reporta |
+| **Auditado** | Opera el sistema revisado y **facilita** la evidencia |
+| **Alta dirección** | Encarga la auditoría y decide sobre los hallazgos |
+| **CIO** (*Chief Information Officer*) | Responsable de los sistemas de información |
+| **CISO** (*Chief Information Security Officer*) | Responsable de la seguridad de la información |
+| **Comité de auditoría** | Supervisa la función de auditoría |
+| **Terceros** (banco, proveedor) | Parte del ambiente; pueden ser auditados o aportar evidencia |
+
+```mermaid
+flowchart TD
+    AD["🏛️ Alta dirección"] --> CA["🧮 Comité de auditoría"]
+    AD --> CIO["💻 CIO"]
+    AD --> CISO["🛡️ CISO"]
+    CA --> AU["🔍 Auditor / equipo"]
+    AU --> AT["🏥 Auditado (Hospital José Antonio Páez)"]
+    AT -.depende.-> T3["🏦 Banco Bicentenario<br/>💊 FarmaFalcon"]
+```
+
+> **Independencia:** el auditor **no audita** lo que él mismo construyó, administra o corrige. Sin independencia, la auditoría pierde valor.
+
+## 2.4 Métodos
+
+Un método es **cómo** se obtiene la evidencia.
+
+- **Caja negra:** se prueba desde **afuera**, sin acceso al interior. Simula a un atacante o usuario externo.
+- **Caja blanca:** se trabaja **con acceso** al interior (código, logs, configuración). Permite ir a la causa.
+- **Técnicas:** entrevista · observación · revisión documental · inspección · análisis · **muestreo** · **CAAT** (*Computer-Assisted Audit Techniques*: uso de herramientas para analizar datos).
+- **Enfoques:** por **controles** · por **riesgos** · por **procesos**.
+
+**Técnicas de recolección de evidencia:**
+
+![Técnicas de recolección de evidencia](../../unidades/imagenes/recoleccion-evidencia.jpg)
+
+| | Caja negra | Caja blanca |
+|---|---|---|
+| **Acceso** | No | Sí (código, logs, config) |
+| **Simula** | Usuario externo / atacante | Auditor interno / revisor |
+| **Ventaja** | Realismo de lo externo | Encontrar la causa raíz |
+| **Límite** | No ve el "por qué" | Requiere autorización y acceso |
+
+> 📚 **Caso real — Enron & Arthur Andersen (2001).** **Enron** ocultó deuda con entidades fuera de balance; su auditor **Arthur Andersen** aprobó las cuentas pese a **señales**. Destacó la necesidad de **independencia**, **evidencia verificable** (**ISA 500**, *International Standard on Auditing 500 — Audit Evidence*) y responsabilidad. El escándalo impulsó reformas legales.
+> *Preguntas:* ¿Por qué la **evidencia** debe ser suficiente y apropiada? ¿Qué significa **independencia** aquí? ¿Cómo podría un auditor **detectar** presión para aprobar? *(Fuente: U.S. SEC / PCAOB.)*
+
+## 2.5 Control interno, control externo y controles en aplicaciones
+
+- **Control interno:** el conjunto de medidas de la propia organización. El marco más citado es **COSO** (*Committee of Sponsoring Organizations of the Treadway Commission* — marco de control interno), con cinco componentes:
+
+```mermaid
+flowchart TD
+    COSO["🧱 Control interno (COSO)"]
+    COSO --> C1["Ambiente de control"]
+    COSO --> C2["Evaluación de riesgos"]
+    COSO --> C3["Actividades de control"]
+    COSO --> C4["Información y comunicación"]
+    COSO --> C5["Supervisión / monitoreo"]
+```
+
+Cada componente, en breve:
+
+| Componente | Qué significa |
+|-----------|----------------|
+| **Ambiente de control** | La cultura, los valores, la ética y la estructura de la organización; el "tono desde arriba". |
+| **Evaluación de riesgos** | Identificar y analizar los riesgos que pueden afectar el logro de los objetivos. |
+| **Actividades de control** | Las políticas y procedimientos que reducen riesgos (aprobaciones, segregación de funciones, conciliaciones). |
+| **Información y comunicación** | La información relevante fluye dentro y fuera de la organización para que cada quien cumpla su rol. |
+| **Supervisión / monitoreo** | Evaluar que los controles sigan funcionando y corregir cuando no. |
+
+- **Control externo:** lo ejercen terceros (reguladores, auditores externos, certificaciones).
+- **Controles en aplicaciones:** toda aplicación procesa **entrada → proceso → salida**, y cada etapa tiene sus controles.
+
+```mermaid
+flowchart LR
+    IN["⌨️ Entrada<br/>validación · autorización · formato"] --> PR["⚙️ Proceso<br/>integridad · trazabilidad · límites"] --> OUT["📤 Salida<br/>exactitud · distribución · resguardo"]
+```
+
+> Si falta un control en cualquier eslabón, hay una **vulnerabilidad** y, por tanto, un **riesgo**.
+
+## 2.6 El encargo (*engagement*)
+
+Un encargo es el **punto de partida y el contrato** de una auditoría. Antes de tocar nada, el trabajo queda **delimitado por escrito**.
+
+Componentes de un encargo:
+
+- **Partes:** quién **encarga** y quién **audita**.
+- **Alcance:** qué **sí** y qué **no** se va a revisar.
+- **Objetivos:** qué se busca lograr.
+- **Criterios:** contra **qué** se va a comparar.
+- **Responsabilidades:** qué se espera de cada lado.
+- **Recursos y plazos:** con qué y en cuánto tiempo.
+- **Entregables:** qué se produce al final.
+- **Confidencialidad:** cómo se tratará la información.
+
+![Componentes de un encargo de auditoría](../../unidades/imagenes/encargo.jpg)
+
+> Un alcance mal definido es la causa más común de una auditoría que **no sirve**. El encargo es lo que la protege.
+
+## 2.7 La jerarquía de evidencia
+
+No toda evidencia vale lo mismo. La **confiabilidad** de una prueba depende de **de dónde viene** y **cómo se obtuvo** (referencia: **ISA 500** — *International Standard on Auditing 500, «Audit Evidence»*).
+
+![Jerarquía de la evidencia: de la más confiable a la menos confiable](../../unidades/imagenes/evidencia.jpg)
+
+> Arriba = **más confiable**; abajo = **menos confiable**. Una entrevista **orienta** la auditoría, pero por sí sola **no la sustenta**: hay que **verificar**.
+
+> Profundizarás la evidencia y su **cadena de custodia** en la Unidad 3.
+
+---
+
+## 🧭 Esto te conecta con…
+
+**Perfil:** Auditor de TI · consultor de cumplimiento (**GRC** — *Governance, Risk & Compliance*).
+
+**Área:** *Oversee & Govern* — *NICE Workforce Framework* (**NIST SP 800-181 Rev. 1**; **NIST** = *National Institute of Standards and Technology*, **NICE** = *National Initiative for Cybersecurity Education*, **SP** = *Special Publication*).
+
+**Qué hace:** define alcance y criterios, y evalúa si los controles cumplen.
+
+**Por qué esta unidad:** montar un encargo (alcance, objetivo, criterios) y la matriz activo–amenaza–control es el trabajo diario de un auditor de TI.
+
+---
+
+> 🧪 **Fase 2:** esta teoría acompaña a los laboratorios Docker del catálogo; la consigna práctica se entrega con cada lab.
+
+---
+</script>
+<script>
+(function () {
+  var src = document.getElementById('src');
+  var out = document.getElementById('content');
+  var raw = src ? src.textContent : '';
+  if (typeof marked !== 'undefined') {
+    marked.setOptions({ gfm: true, breaks: false });
+    out.innerHTML = marked.parse(raw);
+    if (typeof mermaid !== 'undefined') {
+      var blocks = out.querySelectorAll('pre > code.language-mermaid');
+      for (var i = 0; i < blocks.length; i++) {
+        var codeEl = blocks[i];
+        var pre = codeEl.parentNode;
+        var box = document.createElement('div');
+        box.className = 'mermaid';
+        box.textContent = codeEl.textContent;
+        pre.parentNode.replaceChild(box, pre);
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'loose',
+        fontFamily: '"Segoe UI", system-ui, sans-serif',
+        flowchart: { htmlLabels: true, useMaxWidth: true, padding: 12 },
+        themeVariables: { fontSize: '14px' }
+      });
+      mermaid.run({ querySelector: '.mermaid' }).catch(function (err) {
+        console.error('MERMAID_ERROR ' + err);
+      });
+    }
+  } else {
+    out.textContent = raw;
+  }
+})();
+</script>
+</body>
+</html>

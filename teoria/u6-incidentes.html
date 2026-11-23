@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U6 — Seguridad integral II: física, incidentes y cumplimiento · Teoría</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="container">
+  <p class="kicker">Teoría · Unidad 6 · Auditoría de Sistemas</p>
+  <div class="notice"><p><strong>Teoría de apoyo a la Fase 2.</strong> Fundamentos para acompañar los laboratorios Docker Red/Blue del <a href="../index.html">catálogo</a>. Consignas socráticas: sin soluciones ni pasos de explotación.</p></div>
+  <article class="prose" id="content"></article>
+  <footer class="muted">
+    <p>Uso didáctico y de referencia. Consignas socráticas: sin soluciones ni respuestas cerradas. Datos ficticios/anonimizados.</p>
+    <p><a href="../index.html">Volver al índice</a></p>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script type="text/plain" id="src"># Unidad 6 — Seguridad integral II: física, incidentes y cumplimiento
+
+## Propósito de la unidad
+
+Evaluar la **seguridad física**, **responder ante un incidente** y saber **qué marco legal** aplica.
+
+Al terminar, podrás revisar las instalaciones donde vive el sistema, actuar frente a un incidente de seguridad y reconocer las **obligaciones legales** (nacionales e internacionales) que entran en juego.
+
+---
+
+## 6.1 Seguridad física (accesos, CCTV, ambiental, energía)
+
+La mejor seguridad lógica **se salta** entrando por la puerta. La protección física va por **capas**:
+
+- **Perímetro:** control de entrada a las instalaciones.
+- **Control de acceso:** quién entra al cuarto de servidores (tarjeta, biometría, registro).
+- **CCTV** (*Closed-Circuit Television*): videovigilancia.
+- **Ambiental:** temperatura, humedad, detección de incendio.
+- **Energía:** **UPS** (*Uninterruptible Power Supply*) y generador.
+
+```mermaid
+flowchart LR
+    PE["🚧 Perímetro"] --> AC["🚪 Acceso"] --> SR["🖥️ Cuarto de servidores"]
+    SR --> CCTV["📹 CCTV"]
+    SR --> EN["🔌 Energía (UPS · generador)"]
+    SR --> AM["🌡️ Ambiental (temp · humedad · incendio)"]
+```
+
+> Un dato cifrado sobre un servidor **mojado** sigue siendo un dato **perdido**: disponibilidad física = disponibilidad lógica.
+
+## 6.2 Respuesta a incidentes
+
+Un incidente **no se improvisa**: se responde con un **proceso** (referencia: **NIST SP 800-61**, *Computer Security Incident Handling Guide*).
+
+```mermaid
+flowchart LR
+    P["🛡️ Preparación"] --> D["🔍 Detección y análisis"] --> C["🧯 Contención · erradicación · recuperación"] --> PR["📝 Actividad post-incidente"]
+```
+
+- **CSIRT** (*Computer Security Incident Response Team*): el equipo que responde.
+- La **evidencia** de un incidente sigue las reglas de **cadena de custodia** (Unidad 3).
+- Marco de gestión asociado: **NIST CSF 2.0** (*Cybersecurity Framework*).
+
+> **Contener ≠ borrar:** apagar o limpiar sin **preservar evidencia** puede destruir las pruebas que el caso necesitaba.
+
+## 6.3 Cumplimiento legal (Venezuela + internacional)
+
+Auditar también es verificar **obligaciones legales**:
+
+- **Venezuela:**
+  - **Ley Especial contra los Delitos Informáticos.**
+  - **Ley de Infogobierno.**
+  - ***Habeas data*** (Constitución, art. 60).
+- **Internacional:**
+  - **GDPR** (*General Data Protection Regulation* — protección de datos de la UE).
+  - **Convenio de Budapest** (*Convention on Cybercrime*).
+  - **PCI DSS 4.0.1** (*Payment Card Industry Data Security Standard*).
+  - **ISO/IEC 27001:2022** (sistemas de gestión de la seguridad de la información).
+
+**DPO** (*Data Protection Officer*): responsable de la **protección de datos** y del cumplimiento.
+
+> La ley **no** pide "no fallar"; muchas veces pide **avisar** y **proteger**. Conocer el deber es parte de auditar.
+
+## 6.4 Ciberseguridad en la era de la inteligencia artificial
+
+La **IA** cambió **ambos lados** del tablero. No es magia: es una **herramienta** con nuevos riesgos.
+
+**La IA como amenaza (la usa quien ataca):**
+- **Phishing más creíble**: correos, **voz e imagen sintéticas** (*deepfakes*) que engañan mejor.
+- **Automatización**: encontrar fallos y lanzar ataques a **mayor escala y velocidad**.
+- **Malware adaptativo**, más difícil de detectar.
+
+**La IA como defensa (la usa quien audita):**
+- **Detección de anomalías** en *logs* y tráfico (lo "raro" resalta).
+- **Triaje** de alertas: separar lo importante del ruido.
+- **Apoyo** en pruebas y en la redacción de hallazgos.
+
+**Riesgos nuevos que la IA introduce (y que hay que auditar):**
+- **Prompt injection**: instrucciones maliciosas que manipulan al modelo.
+- **Fuga de datos** hacia modelos o servicios externos.
+- **Envenenamiento** de datos o del modelo (*poisoning*).
+- **Decisiones automatizadas** sin explicación ni control.
+- Marco de referencia: **OWASP Top 10 for LLM Applications** (*Large Language Model* — riesgos de aplicaciones basadas en modelos de lenguaje).
+
+> 📚 **Caso real — Colonial Pipeline (2021).** **Ransomware** afectó a la mayor red de oleoductos de EE. UU. Se activó el **plan de respuesta a incidentes** (**NIST SP 800-61**, *Computer Security Incident Handling Guide*); se decidió detener operaciones y pagar parte del rescate. La respuesta priorizó **seguridad física/operativa** y comunicación. Excelente para practicar las **4 fases** (preparación, detección/análisis, contención/erradicación/recuperación, lecciones aprendidas).
+> *Preguntas:* ¿Qué fase aplicarías primero? ¿Qué evidencia sustenta la decisión de **contener**? ¿Qué debería documentarse en **lecciones aprendidas**? ¿Cómo se equilibra **continuidad** vs **investigación**? *(Fuente: CISA / public.)*
+
+## 🧭 Esto te conecta con…
+
+**Perfil:** Respuesta a incidentes / forense digital · **DPO** (*Data Protection Officer*).
+
+**Área:** *Protect & Defend · Investigate* — *NICE Workforce Framework* (**NIST SP 800-181 Rev. 1**; **NIST** = *National Institute of Standards and Technology*, **NICE** = *National Initiative for Cybersecurity Education*, **SP** = *Special Publication*).
+
+**Qué hace:** responde a incidentes, preserva evidencia y vela por el cumplimiento de protección de datos.
+
+**Por qué esta unidad:** evaluar el riesgo físico, responder a un incidente y aplicar el marco legal es el trabajo de un respondedor de incidentes y de un DPO.
+
+---
+
+> 🧪 **Fase 2:** la práctica de esta unidad se realiza en los laboratorios Docker de `labs-docker/lab-u6-logging-ssrf-respuesta/` (Lab 6-Red y Lab 6-Blue), con semilla y token por estudiante. Las fichas están en el catálogo del sitio.
+
+---
+</script>
+<script>
+(function () {
+  var src = document.getElementById('src');
+  var out = document.getElementById('content');
+  var raw = src ? src.textContent : '';
+  if (typeof marked !== 'undefined') {
+    marked.setOptions({ gfm: true, breaks: false });
+    out.innerHTML = marked.parse(raw);
+    if (typeof mermaid !== 'undefined') {
+      var blocks = out.querySelectorAll('pre > code.language-mermaid');
+      for (var i = 0; i < blocks.length; i++) {
+        var codeEl = blocks[i];
+        var pre = codeEl.parentNode;
+        var box = document.createElement('div');
+        box.className = 'mermaid';
+        box.textContent = codeEl.textContent;
+        pre.parentNode.replaceChild(box, pre);
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'loose',
+        fontFamily: '"Segoe UI", system-ui, sans-serif',
+        flowchart: { htmlLabels: true, useMaxWidth: true, padding: 12 },
+        themeVariables: { fontSize: '14px' }
+      });
+      mermaid.run({ querySelector: '.mermaid' }).catch(function (err) {
+        console.error('MERMAID_ERROR ' + err);
+      });
+    }
+  } else {
+    out.textContent = raw;
+  }
+})();
+</script>
+</body>
+</html>

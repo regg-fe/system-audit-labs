@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U1 — El ecosistema organizacional · Teoría</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="container">
+  <p class="kicker">Teoría · Unidad 1 · Auditoría de Sistemas</p>
+  <div class="notice"><p><strong>Teoría de apoyo a la Fase 2.</strong> Fundamentos para acompañar los laboratorios Docker Red/Blue del <a href="../index.html">catálogo</a>. Consignas socráticas: sin soluciones ni pasos de explotación.</p><p>El caso Páez y su paquete de evidencia son contexto ilustrativo de Fase 1; la práctica de Fase 2 se desarrolla en laboratorios Docker Red/Blue.</p></div>
+  <article class="prose" id="content"></article>
+  <footer class="muted">
+    <p>Uso didáctico y de referencia. Consignas socráticas: sin soluciones ni respuestas cerradas. Datos ficticios/anonimizados.</p>
+    <p><a href="../index.html">Volver al índice</a></p>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script type="text/plain" id="src"># Unidad 1 — El ecosistema organizacional
+
+## Propósito de la unidad
+
+Entender **el mundo sobre el que vas a auditar**: quién es quién y cómo se relacionan las organizaciones.
+
+Al terminar, podrás describir un ambiente organizacional tal como lo haría un auditor: sus actores, sus sistemas, sus dependencias y sus riesgos iniciales.
+
+---
+
+## 1.1 La organización principal: el hospital
+
+Toda auditoría comienza entendiendo **a quién se va a auditar**. Antes de mirar sistemas, hay que saber qué hace la organización, cómo opera y qué valora.
+
+- **Giro (rubro):** salud. No es un banco ni un comercio: su producto es la **atención de pacientes** y su insumo principal es información muy sensible.
+- **Criticidad:** un hospital opera **24/7**. Una falla no es solo una pérdida económica: puede afectar la vida de las personas. Por eso la **disponibilidad** es un valor central.
+- **Datos sensibles:** maneja **historia clínica** y datos de salud, que son de los datos personales más protegidos por la ley. Aquí pesa la **confidencialidad**.
+- **Usuarios y roles:** médicos, enfermería, personal administrativo, laboratorio, farmacia, pacientes. Cada uno accede a cosas distintas.
+- **Activos típicos:** historia clínica electrónica (**HCE**; en inglés *EHR* — *Electronic Health Record*), agenda de citas, facturación, nómina, inventario de medicamentos, equipos médicos, red e infraestructura.
+- **Procesos típicos:** admisión → diagnóstico → tratamiento → facturación → compras → pago de nómina.
+
+```mermaid
+graph LR
+    subgraph HOSP["Hospital José Antonio Páez"]
+        HCE["Historia Clínica Electrónica (HCE)"]
+        AGE["Agenda de citas"]
+        FAC["Facturación"]
+        NOM["Nómina"]
+        INV["Inventario de medicamentos"]
+    end
+    MED["Médicos y enfermería"] --> HCE
+    PAC["Pacientes"] --> AGE
+    ADM["Administración"] --> FAC
+    ADM --> NOM
+    FAR["Farmacia"] --> INV
+```
+
+> Para el auditor, entender esto no es "cultura general": **define el alcance** de lo que se va a revisar.
+
+## 1.2 Las organizaciones relacionadas y sus dependencias
+
+Ninguna organización funciona aislada. Casi siempre depende de **terceros**: proveedores, bancos, servicios en la nube. A esto se le llama **riesgo de terceros** o de **cadena de suministro**.
+
+- **Banco Bicentenario** procesa los **pagos y la nómina**. Si falla o se ve comprometido, el hospital no paga a su personal y se expone información financiera.
+- **FarmaFalcon** abastece **insumos y medicamentos**. Si falla, la atención médica se ve directamente afectada.
+
+Concepto clave: una **dependencia** existe cuando el funcionamiento de una organización **necesita** a otra. Cuanto más crítica la dependencia, mayor el riesgo para el hospital.
+
+```mermaid
+graph TD
+    H["Hospital José Antonio Páez<br/>(objeto de auditoría)"]
+    B["Banco Bicentenario<br/>(pagos y nómina)"]
+    F["FarmaFalcon<br/>(insumos y medicamentos)"]
+    H -->|"necesita para pagar la nómina"| B
+    H -->|"necesita para abastecerse"| F
+    B -->|"datos financieros"| H
+    F -->|"compras e inventario"| H
+```
+
+## 1.3 Qué es auditar
+
+- **Auditar** es un examen **independiente y sistemático** para verificar que algo funciona y cumple ciertos **criterios**, con base en **evidencia**.
+- **No es arreglar:** el auditor **observa, prueba y documenta**; quien corrige es la organización.
+- **Auditor vs auditado:** el **auditado** opera el sistema; el **auditor** lo revisa. El auditor no audita su propio trabajo ni el de algo que él mismo administra.
+- **Independencia:** el valor de una auditoría depende de que quien audita **no tenga conflicto de interés**.
+- **Evidencia:** toda afirmación del informe debe **sustentarse** (logs, capturas, salidas). Sin evidencia, es solo una opinión.
+- **Tipos de auditoría** (se profundizan en la Unidad 2): interna/externa, de cumplimiento, forense, de seguridad, etc.
+
+En una frase: **auditar = observar, probar, documentar y proponer.**
+
+```mermaid
+flowchart LR
+    O["Observar"] --> P["Probar"] --> D["Documentar"] --> PR["Proponer"]
+```
+
+Los roles no se mezclan:
+
+```mermaid
+graph LR
+    AU["Auditor (revisa)"] --> EV["Evidencia"]
+    SD["Auditado / sistema (opera)"] --> EV
+    EV --> IN["Informe de hallazgos"]
+    IN -.->|"recomienda, NO arregla"| SD
+```
+
+## 1.4 El entorno de trabajo y las herramientas
+
+Trabajaremos como en el mundo real, pero sobre un caso **ficticio y seguro**:
+
+- **Paquete de evidencia:** el material central del curso. Cada unidad entrega un conjunto acotado de documentos, registros y capturas del caso; con eso se trabaja. No hay que instalar ni levantar servicios: la evidencia **es** el laboratorio.
+- **Git:** control de versiones; sirve para registrar y sustentar **cambios** (evidencia).
+- **Editor de texto**, **draw.io** (diagramas) y **hoja de cálculo** para documentar, cruzar registros y mapear.
+- **Mermaid:** los diagramas del material se escriben como texto y se renderizan en GitHub, Obsidian o VS Code (con extensión de Mermaid).
+- **Cómo trabajaremos:** se entrega una guía, un paquete de evidencia y un objetivo; tú trabajas con ese paquete; **las dudas se atienden cuando preguntas**, no antes.
+
+## 1.5 Ética y confidencialidad
+
+El auditor ve cosas sensibles; su **integridad** es parte del oficio.
+
+- **Principios:** integridad, objetividad, confidencialidad y diligencia.
+- **Confidencialidad:** los datos del hospital (clínicos, financieros) se tratan como **reservados**, incluso en el laboratorio.
+- **Alcance autorizado:** se actúa **solo** sobre el paquete de evidencia del laboratorio. Nunca sobre sistemas reales.
+- **Marco legal (contexto nacional e internacional):**
+  - **Venezuela:** Ley Especial contra los Delitos Informáticos, Ley de Infogobierno, *habeas data* (Constitución, art. 60).
+  - **Internacional:** Convenio de Budapest (ciberdelito) y **GDPR** (*General Data Protection Regulation* — Reglamento General de Protección de Datos de la UE).
+
+---
+
+## 1.6 El ambiente de referencia (ficticio)
+
+El curso usa un **ambiente compuesto por tres organizaciones** que dependen entre sí:
+
+| Organización | Qué es | Papel en el ambiente |
+|--------------|--------|----------------------|
+| **Hospital José Antonio Páez** | Hospital privado de tamaño medio, opera 24/7 | Es el objeto de auditoría |
+| **Banco Bicentenario** | Banco privado | Procesa los pagos y la nómina del hospital |
+| **FarmaFalcon** | Distribuidora de insumos y medicamentos | Abastece de medicamentos e insumos al hospital |
+
+> El hospital no funciona solo: su operación diaria depende de sistemas internos y de otras organizaciones. Este mismo ambiente se usará a lo largo de las unidades.
+
+> 📚 **Caso real — Equifax (2017).** La agencia de crédito **Equifax** sufrió una brecha que expuso datos sensibles de ~**147 millones** de personas. El vector fue una vulnerabilidad sin parchear en **Apache Struts 2** (**CVE-2017-5638**, *Common Vulnerabilities and Exposures* — identificador único de una vulnerabilidad conocida). El parche ya existía, pero **no se aplicó a tiempo**. Esto muestra cómo una auditoría puede detectar la **brecha entre política y ejecución**.
+> *Preguntas:* ¿Qué **evidencia** debería exigir un auditor para comprobar que las vulnerabilidades críticas se parchean? ¿Qué activo era **más crítico** aquí? ¿Por qué "tener política" no basta para afirmar que hay **control efectivo**? *(Fuente: U.S. Government Accountability Office / CFPB.)*
+
+---
+
+## 🧭 Esto te conecta con…
+
+**Perfil:** Analista de riesgo · **GRC** junior (*Governance, Risk & Compliance* — gobierno, riesgo y cumplimiento).
+
+**Área:** *Oversee & Govern* — *NICE Workforce Framework* (**NIST SP 800-181 Rev. 1**; **NIST** = *National Institute of Standards and Technology*, **NICE** = *National Initiative for Cybersecurity Education*, **SP** = *Special Publication*).
+
+**Qué hace:** identifica, prioriza y comunica los riesgos de la organización y aboga por su tratamiento.
+
+**Por qué esta unidad:** leer el ecosistema y detectar sus riesgos iniciales es, literalmente, el insumo con el que trabaja un analista de riesgo.
+
+---
+
+> 🧪 **Fase 2:** esta teoría acompaña a los laboratorios Docker del catálogo; la consigna práctica se entrega con cada lab.
+</script>
+<script>
+(function () {
+  var src = document.getElementById('src');
+  var out = document.getElementById('content');
+  var raw = src ? src.textContent : '';
+  if (typeof marked !== 'undefined') {
+    marked.setOptions({ gfm: true, breaks: false });
+    out.innerHTML = marked.parse(raw);
+    if (typeof mermaid !== 'undefined') {
+      var blocks = out.querySelectorAll('pre > code.language-mermaid');
+      for (var i = 0; i < blocks.length; i++) {
+        var codeEl = blocks[i];
+        var pre = codeEl.parentNode;
+        var box = document.createElement('div');
+        box.className = 'mermaid';
+        box.textContent = codeEl.textContent;
+        pre.parentNode.replaceChild(box, pre);
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'loose',
+        fontFamily: '"Segoe UI", system-ui, sans-serif',
+        flowchart: { htmlLabels: true, useMaxWidth: true, padding: 12 },
+        themeVariables: { fontSize: '14px' }
+      });
+      mermaid.run({ querySelector: '.mermaid' }).catch(function (err) {
+        console.error('MERMAID_ERROR ' + err);
+      });
+    }
+  } else {
+    out.textContent = raw;
+  }
+})();
+</script>
+</body>
+</html>

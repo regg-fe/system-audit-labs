@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U5 — Seguridad integral I: aplicaciones, identidad y datos · Teoría</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="container">
+  <p class="kicker">Teoría · Unidad 5 · Auditoría de Sistemas</p>
+  <div class="notice"><p><strong>Teoría de apoyo a la Fase 2.</strong> Fundamentos para acompañar los laboratorios Docker Red/Blue del <a href="../index.html">catálogo</a>. Consignas socráticas: sin soluciones ni pasos de explotación.</p></div>
+  <article class="prose" id="content"></article>
+  <footer class="muted">
+    <p>Uso didáctico y de referencia. Consignas socráticas: sin soluciones ni respuestas cerradas. Datos ficticios/anonimizados.</p>
+    <p><a href="../index.html">Volver al índice</a></p>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script type="text/plain" id="src"># Unidad 5 — Seguridad integral I: aplicaciones, identidad y datos
+
+## Propósito de la unidad
+
+**Encontrar y reportar fallos de seguridad** en aplicaciones, accesos y datos.
+
+Al terminar, podrás revisar una aplicación y su información como lo haría un auditor de seguridad: identificar **vulnerabilidades**, verificar **permisos y cifrado** y describir la **superficie de exposición**.
+
+---
+
+## 5.1 Panorama de amenazas, tipos de malware y fraude informático
+
+Toda auditoría de seguridad parte de saber **qué nos enfrenta**.
+
+### Malware: no todo es igual
+
+**Malware** (*malicious software*) es cualquier programa hecho para **dañar, espiar o tomar control**. Es un **paraguas**: bajo ese nombre conviven amenazas con comportamientos muy distintos. **Confundirlas lleva a defenderse mal.**
+
+| Tipo | Cómo actúa / se propaga | Qué hace |
+|------|-------------------------|----------|
+| **Virus** | Se **adhiere** a un archivo; necesita que lo ejecuten | Infecta y se replica |
+| **Gusano** (*worm*) | Se **propaga solo** por la red | Se multiplica y satura |
+| **Troyano** (*trojan*) | Se **disfraza** de software legítimo | Abre la puerta (ej. **RAT** — *Remote Access Trojan*) |
+| **Ransomware** | Phishing, vulnerabilidades | **Cifra** datos y exige un rescate |
+| **Spyware** | Engaños, software "gratis" | **Espía** actividad y datos |
+| **Keylogger** | Troyano, dispositivos | Registra **pulsaciones** (credenciales) |
+| **Rootkit** | Tras la infección | Se **oculta** y da control persistente |
+| **Botnet** | Gusano/Troyano | Red de equipos **controlados** a distancia |
+| **Adware** | Software "gratis" | Inunda de **publicidad** (y puede abrir paso a más) |
+| **Cryptojacking** | Scripts web, malware | Usa tu **CPU** para minar criptomonedas |
+| **Fileless** | Memoria, scripts, PowerShell | Actúa **sin archivos** (difícil de detectar) |
+| **Wiper** | Ataques dirigidos | **Destruye** datos, sin pedir rescate |
+
+> Un mismo incidente suele **combinar varios**: un troyano que instala un ransomware y luego un rootkit. Por eso importa entender **cada particularidad**.
+
+🎥 **Video recomendado:** repaso visual de principios de ciberseguridad de **Nate Gentile**. [Nate Gentile — principios de ciberseguridad](https://www.youtube.com/watch?v=FhP9DkdCPQo). *(Este video no cubre los tipos de malware uno a uno, pero aporta conceptos claros que ayudan a entender el panorama.)*
+
+### Amenazas, fraude y su encadenamiento
+
+- **Phishing:** engaño (ingeniería social) para robar credenciales o ejecutar algo.
+- **Insider:** la amenaza **interna** (empleado, ex-empleado, contratista).
+- **Fraude informático:** manipular datos o transacciones para beneficio indebido.
+
+El catálogo de referencia es **MITRE ATT&CK** (*Adversarial Tactics, Techniques & Common Knowledge* — base de tácticas y técnicas de atacantes).
+
+```mermaid
+flowchart LR
+    P["📧 Phishing"] --> C["🔑 Credenciales"] --> A["🚪 Acceso"] --> M["🕵️ Movimiento lateral"] --> D["🗄️ Robo / cifrado (ransomware)"]
+```
+
+> El atacante no "rompe una puerta": **encadena** pasos. Detectar un eslabón corta la cadena.
+
+## 5.2 Seguridad de aplicaciones (web/móvil/API) y SDLC
+
+La seguridad **se inserta en el ciclo de vida**, no se agrega al final (*shift-left*).
+
+- **SDLC** (*Software Development Life Cycle*): el ciclo de vida del desarrollo de software.
+- **OWASP** (*Open Worldwide Application Security Project*): comunidad de referencia en seguridad de aplicaciones:
+  - **OWASP Top 10** — los **10 riesgos** más críticos en aplicaciones web.
+  - **OWASP ASVS** (*Application Security Verification Standard*) — estándar de **verificación**.
+  - **OWASP SAMM** (*Software Assurance Maturity Model*) — modelo de **madurez**.
+- **API** (*Application Programming Interface*): interfaz de programación; una superficie de ataque muy común.
+
+```mermaid
+flowchart LR
+    REQ["📋 Requisitos"] --> DIS["🎨 Diseño"] --> DEV["💻 Desarrollo"] --> TST["🧪 Pruebas"] --> OPS["🚀 Operación"]
+    TST -.->|"seguridad (shift-left)"| REQ
+```
+
+> **Vulnerabilidad** ≠ **explotación**: la primera es la debilidad; la segunda, el uso que se hace de ella.
+
+### El estándar OWASP Top 10:2025
+
+El **OWASP Top 10** no es una norma obligatoria: es un **documento de concientización** que resume, por consenso y con datos, los **riesgos más críticos** de las aplicaciones web. Es el **punto de partida** más usado para revisar una app.
+
+> **Cuidado con la versión:** la vigente es la de **2025** (no la de 2021, que aún circula mucho). Cambió el orden y entraron dos categorías nuevas: **A03 *Software Supply Chain Failures*** y **A10 *Mishandling of Exceptional Conditions***.
+
+| # | Riesgo (2025) | En una frase |
+|---|---------------|--------------|
+| A01 | **Broken Access Control** | Hacer o ver algo que **no te corresponde** |
+| A02 | **Security Misconfiguration** | Sistema **mal configurado** (abierto por defecto) |
+| A03 | **Software Supply Chain Failures** | Confiar en una **dependencia comprometida** |
+| A04 | **Cryptographic Failures** | Cifrado **mal hecho** o ausente |
+| A05 | **Injection** | Meter **código** donde iban datos |
+| A06 | Insecure Design | Diseño **inseguro** desde el origen |
+| A07 | Authentication Failures | **Autenticación** débil |
+| A08 | Software or Data Integrity Failures | **Integridad** no verificada |
+| A09 | Security Logging and Alerting Failures | Sin **registro** ni **alertas** |
+| A10 | Mishandling of Exceptional Conditions | **Errores** mal manejados |
+
+**Las 5 primeras, con un poco más de detalle:**
+
+1. **A01 — Broken Access Control (control de acceso roto).** El usuario accede a **recursos o acciones que no le corresponden**: ver la historia clínica de otro paciente cambiando un ID en la URL (*IDOR*, *Insecure Direct Object Reference*), o un rol sin permisos ejecutando acciones de administrador. Es la **#1** por frecuencia y por daño. *Se prueba intentando acceder a lo que no te toca.*
+
+2. **A02 — Security Misconfiguration.** El sistema **funciona**, pero está **mal configurado**: credenciales por defecto, directorios listados, servicios innecesarios activos, mensajes de error que revelan demasiado. Es de los más comunes porque **no requiere un "hackeo"**: basta con lo que quedó abierto.
+
+3. **A03 — Software Supply Chain Failures (fallas de la cadena de suministro).** La app depende de **librerías, paquetes y proveedores**… y confía en ellos. Si una **dependencia** se compromete, **todo** lo que la usa queda expuesto. Es **nuevo** en 2025 y uno de los riesgos más serios de la era actual.
+
+4. **A04 — Cryptographic Failures.** Datos sensibles **sin cifrar** o **mal cifrados**: contraseñas con algoritmos débiles (MD5/SHA-1), datos en tránsito sin HTTPS, claves guardadas **junto** al dato cifrado. Recuerda §5.4.
+
+5. **A05 — Injection.** Cuando la **entrada del usuario** se interpreta como **código**: *SQL injection*, *command injection*, *XSS* (*Cross-Site Scripting*). La causa raíz es **no validar ni parametrizar**; la defensa, **separar datos de código**.
+
+> Las otras cinco (**A06–A10**) las investigas tú: el reto es poder **explicar cada una con un ejemplo propio**.
+
+> 📚 **Caso real — la puerta trasera de `xz` (2024).** El desarrollador **Andres Freund** notó que sus inicios de sesión por SSH tardaban ~**500 ms** más de lo normal (de ~100 ms a ~500 ms). Al investigar, halló **código malicioso oculto** en la librería de compresión **xz Utils** (versiones 5.6.0/5.6.1, **CVE-2024-3094**, severidad **10/10**), diseñado para dar acceso remoto a **sshd** saltándose la autenticación. Llegó ahí por la **cadena de suministro**: un colaborador se ganó la confianza del proyecto durante años y lo introdujo poco a poco.
+> *Preguntas:* ¿por qué esto es **A03** y no un fallo propio de la aplicación auditada? ¿Qué **detalle mínimo** lo delató? ¿Qué habría pasado si nadie notaba la demora?
+
+> 📚 **Caso real — Heartbleed (2014).** **Heartbleed** (**CVE-2014-0160**) afectaba a **OpenSSL**: permitía leer memoria del servidor (incluyendo **claves, tokens, credenciales**). Un atacante podía explotar sin dejar huella. Fue un clásico por afectación masiva y **criticidad**.
+> *Preguntas:* ¿Por qué una **dependencia crítica** requiere seguimiento? ¿Qué evidencia buscaría un auditor tras conocerlo? ¿Cómo afecta al **cifrado en tránsito**? *(Fuente: CISA/public.)*
+
+## 5.3 Identidades y accesos (IAM, MFA, zero trust)
+
+Quién entra y qué puede hacer:
+
+- **IAM** (*Identity and Access Management*): gestión de identidades y accesos.
+- **AuthN** (*Authentication*): ¿**quién** eres? · **AuthZ** (*Authorization*): ¿**qué** puedes hacer?
+- **MFA** (*Multi-Factor Authentication*): algo que **sabes** + algo que **tienes** + algo que **eres**.
+- **SSO** (*Single Sign-On*): un solo inicio de sesión para varios sistemas (comodidad… y riesgo concentrado).
+- **Zero trust** (*confianza cero*): no confiar por defecto; **verificar siempre**.
+- **Menor privilegio** y **revisión periódica** de cuentas.
+
+```mermaid
+flowchart LR
+    U["👤 Usuario"] --> A["🔑 AuthN<br/>¿quién eres?"] --> Z["🛂 AuthZ<br/>¿qué puedes hacer?"] --> R["🗄️ Recurso"]
+```
+
+## 5.4 Seguridad de datos: clasificación, cifrado, hashing, claves y DLP
+
+El dato es el activo final: hay que saber **cuánto vale** y **cómo se protege** (referencia: **ISO/IEC 27001:2022**, sistemas de gestión de la seguridad de la información).
+
+- **Clasificación:** etiquetar por sensibilidad.
+- **Cifrado:** en **reposo** (*at rest*) y **en tránsito** (*in transit*).
+- **Hashing:** huella **irreversible** (integridad, contraseñas). **No** es cifrado.
+- **Gestión de claves:** la clave es el eslabón crítico.
+- **DLP** (*Data Loss Prevention*): evitar la **fuga** de datos.
+- **CIA** (*Confidentiality, Integrity, Availability*): confidencialidad, integridad y disponibilidad.
+
+```mermaid
+flowchart TD
+    D["🗄️ Dato"] --> C1["🟢 Público"]
+    D --> C2["🟡 Interno"]
+    D --> C3["🟠 Confidencial"]
+    D --> C4["🔴 Restringido"]
+```
+
+> Cifrar **sin gestionar claves** es dejar la puerta cerrada con la llave puesta debajo del tapete.
+
+## 5.5 Deuda técnica: la vulnerabilidad que no aparece en un escaneo
+
+**Deuda técnica** es el **coste acumulado** de las decisiones rápidas: parches sobre parches, código sin documentar, dependencias viejas, configuraciones "provisionales" que se quedaron para siempre.
+
+- Se "paga" con **intereses**: cada cambio futuro es más **lento, caro y arriesgado**.
+- Es lo que **más degrada** un sistema con el tiempo: no siempre hay un atacante, a veces solo hay **abandono**.
+- Aumenta la **superficie de ataque** (componentes sin actualizar, controles sin dueño) y hace **imposible** auditar con claridad.
+
+> Un sistema con **mucha deuda** no se rompe por un solo fallo: se rompe por **acumulación**. Es lo que suele estar detrás de la frase *"es que eso siempre se hizo así"*.
+
+**Señales de deuda técnica en una auditoría:**
+- **Parches pendientes** y dependencias **sin actualizar** (→ A03).
+- **Documentación** ausente o desactualizada.
+- **Controles** que nadie sabe quién mantiene.
+- *Workarounds* permanentes con comentarios tipo *"temporal"*.
+- Configuración **divergente** respecto al *baseline* (ver Unidad 4).
+
+```mermaid
+flowchart LR
+    D1["⚡ Atajo rápido"] --> D2["🩹 Parche provisional"] --> D3["🐢 Cambios cada vez más lentos"] --> D4["💥 Falla en cascada"]
+```
+
+> La deuda técnica es **interés compuesto**: se nota poco al principio y **mucho** al final. Auditar es, en buena parte, **ponerle número** a esa deuda.
+
+---
+
+## 🧭 Esto te conecta con…
+
+**Perfil:** *Pentester* / **AppSec** (seguridad de aplicaciones) · analista **IAM**.
+
+**Área:** *Protect & Defend · Securely Provision* — *NICE Workforce Framework* (**NIST SP 800-181 Rev. 1**; **NIST** = *National Institute of Standards and Technology*, **NICE** = *National Initiative for Cybersecurity Education*, **SP** = *Special Publication*).
+
+**Qué hace:** prueba aplicaciones, encuentra fallos y verifica identidades, accesos y protección de datos.
+
+**Por qué esta unidad:** buscar vulnerabilidades y validar permisos, cifrado y exposición es, literalmente, el trabajo de AppSec y de un analista de identidades.
+
+---
+
+> 🧪 **Fase 2:** la práctica de esta unidad se realiza en los laboratorios Docker de `labs-docker/lab-u5-config-crypto-componentes/` (Lab 5-Red y Lab 5-Blue), con semilla y token por estudiante. Las fichas están en el catálogo del sitio.
+
+---
+</script>
+<script>
+(function () {
+  var src = document.getElementById('src');
+  var out = document.getElementById('content');
+  var raw = src ? src.textContent : '';
+  if (typeof marked !== 'undefined') {
+    marked.setOptions({ gfm: true, breaks: false });
+    out.innerHTML = marked.parse(raw);
+    if (typeof mermaid !== 'undefined') {
+      var blocks = out.querySelectorAll('pre > code.language-mermaid');
+      for (var i = 0; i < blocks.length; i++) {
+        var codeEl = blocks[i];
+        var pre = codeEl.parentNode;
+        var box = document.createElement('div');
+        box.className = 'mermaid';
+        box.textContent = codeEl.textContent;
+        pre.parentNode.replaceChild(box, pre);
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'loose',
+        fontFamily: '"Segoe UI", system-ui, sans-serif',
+        flowchart: { htmlLabels: true, useMaxWidth: true, padding: 12 },
+        themeVariables: { fontSize: '14px' }
+      });
+      mermaid.run({ querySelector: '.mermaid' }).catch(function (err) {
+        console.error('MERMAID_ERROR ' + err);
+      });
+    }
+  } else {
+    out.textContent = raw;
+  }
+})();
+</script>
+</body>
+</html>

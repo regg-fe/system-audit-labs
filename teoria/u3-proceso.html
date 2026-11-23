@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>U3 — Proceso de auditoría, riesgo y evidencia · Teoría</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="container">
+  <p class="kicker">Teoría · Unidad 3 · Auditoría de Sistemas</p>
+  <div class="notice"><p><strong>Teoría de apoyo a la Fase 2.</strong> Fundamentos para acompañar los laboratorios Docker Red/Blue del <a href="../index.html">catálogo</a>. Consignas socráticas: sin soluciones ni pasos de explotación.</p></div>
+  <article class="prose" id="content"></article>
+  <footer class="muted">
+    <p>Uso didáctico y de referencia. Consignas socráticas: sin soluciones ni respuestas cerradas. Datos ficticios/anonimizados.</p>
+    <p><a href="../index.html">Volver al índice</a></p>
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script type="text/plain" id="src"># Unidad 3 — Proceso de auditoría, riesgo y evidencia
+
+## Propósito de la unidad
+
+Ejecutar el **ciclo completo** de una auditoría: **planificar, reunir evidencia, documentar e informar**.
+
+Al terminar, podrás recorrer ese ciclo sobre un **tramo** concreto (la nómina), producir **evidencia trazable** y redactar un **informe de hallazgos** que otra persona pueda reproducir.
+
+---
+
+## 3.1 El ciclo de la auditoría
+
+Una auditoría no es un momento: es un **proceso** con cuatro fases que se repiten y se alimentan.
+
+```mermaid
+flowchart LR
+    P["🗺️ Planificación"] --> E["🔎 Ejecución"] --> I["📝 Informe"] --> S["🔄 Seguimiento"]
+    S -.->|retroalimenta| P
+```
+
+| Fase | Qué se hace | Producto |
+|------|-------------|----------|
+| **Planificación** | Entender el área, fijar alcance y riesgos, preparar el trabajo | Programa de auditoría |
+| **Ejecución** | Reunir y probar **evidencia** | Papeles de trabajo |
+| **Informe** | Comunicar **hallazgos** y recomendaciones | Informe |
+| **Seguimiento** | Verificar que se corrigió | Cierre / reauditoría |
+
+> El **seguimiento** es lo que separa una auditoría útil de un documento que se archiva.
+
+## 3.2 Área, alcance y materialidad
+
+Antes de ejecutar hay que **acotar** el trabajo. Tres conceptos:
+
+- **Área:** por dónde **empezar**. Se elige por **riesgo** (lo más crítico primero), no por gusto.
+- **Alcance:** los **límites** (qué entra y qué no) — es la base del **encargo** de la Unidad 2.
+- **Materialidad:** cuánto **importa** algo. Es el **umbral** a partir del cual un hallazgo es relevante para la decisión.
+
+```mermaid
+flowchart LR
+    A["🎯 Área<br/>(¿por dónde? por riesgo)"] --> B["📐 Alcance<br/>(¿límites?)"] --> C["⚖️ Materialidad<br/>(¿cuánto importa?)"]
+```
+
+> Un hallazgo **inmaterial** puede ser real… y aun así no justificar una recomendación. Priorizar es parte del oficio.
+
+## 3.3 Análisis y valoración de riesgos
+
+El riesgo se **identifica**, se **analiza** y se **valora**, para luego **tratar** (referencia: **ISO 31000** — *Gestión del riesgo: directrices*; **ISO** = *International Organization for Standardization*).
+
+1. **Identificar** — qué puede pasar (amenazas sobre activos).
+2. **Analizar** — **probabilidad × impacto**.
+3. **Valorar** — priorizar: ¿es tolerable o no?
+4. **Tratar** — **evitar · mitigar · transferir · aceptar**.
+
+El resultado se representa en una **matriz de riesgo** (mapa de calor):
+
+| Probabilidad ↓ / Impacto → | Bajo | Medio | Alto |
+|----------------------------|------|-------|------|
+| **Alta** | 🟡 | 🔴 | 🔴 |
+| **Media** | 🟢 | 🟡 | 🔴 |
+| **Baja** | 🟢 | 🟢 | 🟡 |
+
+> 🟢 riesgo bajo · 🟡 medio · 🔴 alto. La matriz **ordena** el trabajo: se atiende primero lo rojo.
+
+## 3.4 Evidencia y cadena de custodia
+
+Toda conclusión se sostiene en **evidencia**. Recuerda la **jerarquía de evidencia** (Unidad 2, **ISA 500** — *International Standard on Auditing 500*). Aquí se agrega **cómo se conserva**.
+
+Una evidencia es buena si es:
+
+- **Suficiente** — la cantidad basta para concluir.
+- **Pertinente** — se relaciona con lo que se quiere probar.
+- **Fiable** — su origen y forma dan confianza.
+
+**Cadena de custodia:** el registro que garantiza que la evidencia **no se alteró** desde que se obtuvo hasta que se presentó.
+
+```mermaid
+flowchart LR
+    R["📥 Recolección"] --> E["🏷️ Etiquetado<br/>(ID · fecha · responsable)"] --> A["🔒 Almacenamiento"] --> T["🔄 Transferencia"]
+```
+
+> En informática, la integridad se respalda con un **hash** (huella digital) y con **logs**. Si la evidencia no se puede **reproducir**, no sirve.
+
+## 3.5 Documentación: checklists y papeles de trabajo
+
+Lo que **no está documentado, no existe** para la auditoría.
+
+- **Papeles de trabajo:** el registro de lo que hiciste, viste y probaste. Sustentan cada conclusión del informe.
+- **Checklists / programa de auditoría:** la lista ordenada de **procedimientos** a aplicar.
+- Una buena documentación responde: **¿qué? ¿quién? ¿cuándo? ¿con qué evidencia?** (referencia cruzada).
+
+> Regla práctica: si otro auditor tomara tus papeles, debería poder **llegar a la misma conclusión**.
+
+## 3.6 Informe y comunicación de hallazgos
+
+Un **hallazgo** bien formado tiene cinco partes (las **5 C**):
+
+```mermaid
+flowchart TD
+    H["🧩 HALLAZGO"]
+    H --> C1["Condición<br/>¿qué ocurre?"]
+    H --> C2["Criterio<br/>¿qué debería ser?"]
+    H --> C3["Causa<br/>¿por qué ocurre?"]
+    H --> C4["Efecto / riesgo<br/>¿qué impacto tiene?"]
+    H --> C5["Recomendación<br/>¿cómo se corrige?"]
+```
+
+- Se comunica **primero** a los responsables y **luego** en el informe final.
+- El formato de entrega del curso está publicado en el sitio como **[Formato de reporte](../reporte.html)** (siete apartados, más los anexos de solicitudes y de trazabilidad).
+
+> 📚 **Caso real — Target (2013).** Los atacantes accedieron vía **proveedor** (Fazio Mechanical) y se movieron para llegar a los **POS** (*Point of Sale* — terminales de venta). Aunque hubo señales en *logs*, la **segmentación** y la **detección** fueron insuficientes. Buen ejemplo de por qué auditar a terceros es clave.
+> *Preguntas:* ¿Por qué la **cadena de suministro** debe incluirse en el alcance? ¿Qué **evidencia** en *logs* podría haber disparado una acción? ¿Dónde falló el **proceso** más que la técnica? *(Fuente: U.S. Senate Committee on Commerce / público.)*
+
+> Un hallazgo sin **criterio** es una opinión; sin **evidencia**, es una suposición.
+> No todo siempre es lo que parece; cuando algo no encaje, sigue tu intuición, pero apóyala en las evidencias, incluso cuando no sean tan obvias.
+
+---
+
+## 🧭 Esto te conecta con…
+
+**Perfil:** Auditor de TI · analista de riesgos.
+
+**Área:** *Oversee & Govern · Analyze* — *NICE Workforce Framework* (**NIST SP 800-181 Rev. 1**; **NIST** = *National Institute of Standards and Technology*, **NICE** = *National Initiative for Cybersecurity Education*, **SP** = *Special Publication*).
+
+**Qué hace:** planifica, ejecuta y documenta auditorías, y valora riesgos con evidencia.
+
+**Por qué esta unidad:** recorriste el ciclo completo sobre un tramo, con evidencia trazable y un informe reproducible — el núcleo del trabajo de un auditor de TI.
+
+---
+
+> 🧪 **Fase 2:** la práctica de esta unidad se realiza en los laboratorios Docker de `labs-docker/lab-u3-acceso/` (Lab 3-Red y Lab 3-Blue), con semilla y token por estudiante. Las fichas están en el catálogo del sitio.
+
+---
+</script>
+<script>
+(function () {
+  var src = document.getElementById('src');
+  var out = document.getElementById('content');
+  var raw = src ? src.textContent : '';
+  if (typeof marked !== 'undefined') {
+    marked.setOptions({ gfm: true, breaks: false });
+    out.innerHTML = marked.parse(raw);
+    if (typeof mermaid !== 'undefined') {
+      var blocks = out.querySelectorAll('pre > code.language-mermaid');
+      for (var i = 0; i < blocks.length; i++) {
+        var codeEl = blocks[i];
+        var pre = codeEl.parentNode;
+        var box = document.createElement('div');
+        box.className = 'mermaid';
+        box.textContent = codeEl.textContent;
+        pre.parentNode.replaceChild(box, pre);
+      }
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'loose',
+        fontFamily: '"Segoe UI", system-ui, sans-serif',
+        flowchart: { htmlLabels: true, useMaxWidth: true, padding: 12 },
+        themeVariables: { fontSize: '14px' }
+      });
+      mermaid.run({ querySelector: '.mermaid' }).catch(function (err) {
+        console.error('MERMAID_ERROR ' + err);
+      });
+    }
+  } else {
+    out.textContent = raw;
+  }
+})();
+</script>
+</body>
+</html>

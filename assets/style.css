@@ -14,3 +14,17 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .pending { opacity:.8; }
 a { color:var(--accent); }
 footer { margin-top:2.5rem; font-size:.9rem; }
+
+/* Páginas estáticas de teoría y formato de reporte. */
+.notice { background:#fff8e8; border:1px solid #f0d9a8; border-left:4px solid #c98a12; border-radius:8px; padding:.75rem 1rem; margin:0 0 1.5rem; }
+.notice p { margin:0; }
+.prose h2 { margin-top:2rem; }
+.prose h3 { margin-top:1.5rem; }
+.prose table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.94rem; display:block; overflow-x:auto; }
+.prose th, .prose td { border:1px solid var(--border); padding:.45rem .6rem; text-align:left; vertical-align:top; }
+.prose th { background:#eef2f7; }
+.prose blockquote { margin:1rem 0; padding:.6rem 1rem; border-left:3px solid var(--border); background:#fbfbfa; color:#3a434c; }
+.prose blockquote p:last-child { margin-bottom:0; }
+.prose img { max-width:100%; height:auto; }
+.prose .mermaid { margin:1.25rem 0; text-align:center; overflow-x:auto; }
+.prose .mermaid svg { max-width:100%; height:auto; }

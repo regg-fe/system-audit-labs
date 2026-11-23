@@ -4,9 +4,15 @@
 <body><main class="container">
 <p class="kicker">U3 · Blue Team · Fase 2</p>
 <h1>Acceso y autenticación</h1>
-<p><strong>OWASP Top 10:2021:</strong> A01 Broken Access Control, A07 Identification and Authentication Failures. Referencia de actualización: OWASP Top 10:2025.</p>
-<p><strong>Objetivo:</strong> Detectar, contener y proponer mitigaciones para debilidades de acceso/autenticación, preservando evidencia.</p>
-<section><h2>Requisitos</h2><ul><li>Docker Desktop/Engine instalado.</li><li>Código asignado por el docente (<code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>).</li><li>Puerto local <code>8080</code> disponible.</li></ul></section>
+<p><strong>Objetivo:</strong> Analizar señales defensivas del <em>Portal de Solicitudes Internas</em>, proponiendo detección, hardening, verificación y preservación de evidencia en un entorno controlado.</p>
+
+<section><h2>Requisitos</h2><ul>
+<li>Docker Desktop/Engine instalado.</li>
+<li>Código asignado por el docente (<code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>).</li>
+<li>Puerto local <code>8080</code> disponible.</li>
+<li>Acceso a <code>config/app.conf</code> y <code>logs/app.log</code> del entorno del laboratorio.</li>
+</ul></section>
+
 <section><h2>Semilla personalizada (local)</h2>
 <p class="muted">Se genera en tu navegador; no se envía a ningún servidor.</p>
 <input id="student-code" placeholder="SA-U3-G2-E05-K7" style="padding:.5rem;width:100%;max-width:320px">
@@ -20,9 +26,29 @@ docker run --rm -e STUDENT_CODE=&lt;TU_CODIGO&gt; -e STUDENT_SEED=&lt;SEED&gt; -
 <p><strong>STUDENT_CODE:</strong> <code id="out-code">—</code> · <strong>STUDENT_TOKEN:</strong> <code id="out-token">—</code></p>
 <p class="muted"><small>SEED: <code id="out-seed">—</code></small></p>
 </section>
-<section><h2>Guía socrática</h2><ol><li>¿Qué eventos de log deberían existir para detectar el comportamiento observado? ¿Cuáles faltan?</li><li>¿Qué controles de mínimo privilegio, autenticación o autorización reducirían el riesgo?</li><li>¿Qué regla simple de detección (grep/jq/Sigma-like conceptual) propondrías y qué falsos positivos anticipas?</li><li>¿Qué evidencia preservarías antes de remediar y cómo asegurarías su cadena de custodia?</li><li>¿Cómo verificarías que la mitigación fue efectiva sin introducir regresiones?</li></ol></section>
-<section><h2>Entregable</h2><p>Reporte PDF con timeline, detección, hardening, verificación y cadena de custodia. Incluye <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>. No incluyas exploits funcionales ni pasos weaponizables.</p></section>
-<section><h2>Limpieza</h2><pre><code>docker rm -f $(docker ps -aq --filter "name=lab-u3") 2&gt;/dev/null || true
-docker compose down -v  # si usaste compose</code></pre></section>
-<footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
+
+<section><h2>Guía socrática</h2>
+<p class="muted">Revisa artefactos defensivos: <code>config/app.conf</code>, <code>logs/app.log</code>, respuesta de <code>/health</code> y comportamiento observable de <code>/login</code>, <code>/requests</code>, <code>/requests/&lt;request_ref&gt;</code>, <code>/admin/requests</code>.</p>
+<ol>
+<li><strong>Inventario de evidencia:</strong> ¿Qué artefactos preservarías antes de cualquier cambio (configuración, logs, capturas, metadata)? ¿Cómo registrarías origen, fecha/hora, hash SHA-256 y cadena de custodia para cada uno?</li>
+<li><strong>Detección en logs:</strong> Dados los eventos <code>db_ready</code>, <code>login_success</code>, <code>login_fail</code>, <code>access_request</code>, <code>access_request_list</code>, <code>admin_access</code> y <code>logout</code>, ¿qué secuencias te permitirían reconstruir actividad normal? ¿Qué patrones considerarías sospechosos y qué campos faltan para tener certeza?</li>
+<li><strong>Regla conceptual:</strong> ¿Qué regla de detección simple (criterio tipo <code>grep</code>, consulta <code>jq</code> o idea estilo Sigma) propondrías? Define fuente, condición, ventana y umbral a nivel conceptual. ¿Qué falsos positivos anticipas?</li>
+<li><strong>Hardening de autenticación y sesión:</strong> Al observar <code>[auth]</code> y <code>[session]</code> en <code>config/app.conf</code>, ¿qué controles esperarías endurecer para reducir el riesgo de uso indebido de credenciales o sesión? ¿Cómo justificarías la prioridad de cada cambio sin asumir que la configuración es la única causa?</li>
+<li><strong>Mínimo privilegio y autorización:</strong> ¿Qué verificaciones del lado servidor esperarías para controlar acceso a recursos propios y a rutas administrativas? ¿Qué evidencia de runtime usarías para comprobar que el control es efectivo después de una mitigación?</li>
+<li><strong>Verificación y regresión:</strong> ¿Cómo diseñarías una verificación antes/después que demuestre reducción de riesgo sin introducir regresiones funcionales? ¿Qué criterio de aceptación sería auditable?</li>
+<li><strong>Cruce normativo:</strong> Si el portal tratara datos personales, ¿qué expectativas de seguridad, trazabilidad y respuesta relacionarías con la Ley Especial contra los Delitos Informáticos, la Ley de Infogobierno y el <em>habeas data</em> (CRBV art. 60)? ¿Qué contraste harías con el Convenio de Budapest y GDPR, y qué evidencia técnica sostendría el análisis?</li>
+</ol>
+</section>
+
+<section><h2>Entregable</h2>
+<p>Reporte PDF siguiendo <code>REPORTE.md</code> (Fase 2, extensión Red/Blue). Incluye ficha operativa, timeline, evidencia, detección, contención, hardening, verificación, cadena de custodia y cruce normativo pertinente. Registra <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>.</p>
+<p>En la sección Blue, incluye la regla de detección conceptual, acciones propuestas, verificación y artefactos preservados con hash. No incluyas exploits funcionales, payloads ni pasos weaponizables.</p>
+</section>
+
+<section><h2>Limpieza</h2>
+<pre><code>docker compose down -v</code></pre>
+<p class="muted"><small>Detiene y elimina contenedores y volúmenes del laboratorio. Si iniciaste el contenedor sin Compose, usa <code>docker stop</code> y <code>docker rm</code> con su nombre o ID.</small></p>
+</section>
+
+<footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización. Datos ficticios.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
 </main><script src="../assets/seed.js"></script></body></html>

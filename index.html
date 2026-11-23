@@ -11,7 +11,7 @@
     <header>
       <p class="kicker">Auditoría de Sistemas · UNEFA</p>
       <h1>Laboratorios Docker — Fase 2</h1>
-      <p>Entornos controlados para práctica Red/Blue sobre vulnerabilidades OWASP Top 10:2021. <strong>Sin soluciones ni pasos de explotación.</strong></p>
+      <p>Entornos controlados para práctica Red/Blue sobre vulnerabilidades OWASP Top 10:2021 como base, con referencia a la actualización 2025. <strong>Sin soluciones ni pasos de explotación.</strong></p>
     </header>
 
     <section aria-labelledby="como-usar">
@@ -21,7 +21,7 @@
         <li>En la ficha del lab, genera tu semilla local (no se envía a ningún servidor).</li>
         <li>Ejecuta el comando Docker Hub personalizado.</li>
         <li>Observa, recopila evidencia y responde la guía socrática.</li>
-        <li>Entrega reporte PDF por correo según <a href="REPORTE.md">REPORTE.md</a>.</li>
+        <li>Entrega reporte PDF por correo según el <a href="reporte.html">Formato de reporte</a>.</li>
         <li>Limpia el entorno.</li>
       </ol>
       <pre><code>docker pull &lt;dockerhub-user&gt;/sa-lab-u3:1.0
@@ -32,12 +32,26 @@ docker rm -f &lt;container&gt;  # o docker compose down -v</code></pre>
 
     <section aria-labelledby="catalogo">
       <h2 id="catalogo">Catálogo</h2>
+      <p class="muted">Los identificadores (A01–A10) de estas tarjetas siguen el <strong>OWASP Top 10:2021</strong>, base del curso; la teoría de la U5 referencia además la <strong>actualización 2025</strong>.</p>
       <div class="labs">
         <article class="lab-card"><h3>U3 — Acceso y autenticación</h3><p>OWASP A01, A07.</p><p><a href="labs/u3-red.html">Lab 3-Red</a> · <a href="labs/u3-blue.html">Lab 3-Blue</a></p></article>
         <article class="lab-card"><h3>U4 — Inyección e integridad</h3><p>OWASP A03, A08.</p><p><a href="labs/u4-red.html">Lab 4-Red</a> · <a href="labs/u4-blue.html">Lab 4-Blue</a></p></article>
         <article class="lab-card"><h3>U5 — Config, crypto y componentes</h3><p>OWASP A02, A05, A06.</p><p><a href="labs/u5-red.html">Lab 5-Red</a> · <a href="labs/u5-blue.html">Lab 5-Blue</a></p></article>
         <article class="lab-card"><h3>U6 — Logging, SSRF y respuesta</h3><p>OWASP A09, A10.</p><p><a href="labs/u6-red.html">Lab 6-Red</a> · <a href="labs/u6-blue.html">Lab 6-Blue</a></p></article>
         <article class="lab-card"><h3>Capstone</h3><p>Equipo vs equipo, Red/Blue alternado.</p><p><a href="labs/capstone.html">Ver dinámica</a></p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="teoria">
+      <h2 id="teoria">Teoría de apoyo</h2>
+      <p class="muted">Fundamentos teóricos que acompañan los laboratorios Docker de Fase 2. <strong>No son laboratorios:</strong> no incluyen soluciones ni pasos de explotación.</p>
+      <div class="labs">
+        <article class="lab-card"><h3>U1 — El ecosistema organizacional</h3><p>Actores, sistemas y dependencias.</p><p><a href="teoria/u1-preparacion.html">Ver teoría</a></p></article>
+        <article class="lab-card"><h3>U2 — Encargo de auditoría</h3><p>Alcance, criterios, controles y evidencia.</p><p><a href="teoria/u2-fundamentos.html">Ver teoría</a></p></article>
+        <article class="lab-card"><h3>U3 — Proceso de auditoría, riesgo y evidencia</h3><p>Ciclo, riesgos, cadena de custodia y hallazgos.</p><p><a href="teoria/u3-proceso.html">Ver teoría</a></p></article>
+        <article class="lab-card"><h3>U4 — Infraestructura y operación</h3><p>Respaldo, continuidad, cambios y monitoreo.</p><p><a href="teoria/u4-infraestructura.html">Ver teoría</a></p></article>
+        <article class="lab-card"><h3>U5 — Aplicaciones, identidad y datos</h3><p>OWASP, IAM, cifrado y deuda técnica.</p><p><a href="teoria/u5-aplicaciones.html">Ver teoría</a></p></article>
+        <article class="lab-card"><h3>U6 — Física, incidentes y cumplimiento</h3><p>Respuesta a incidentes, marco legal e IA.</p><p><a href="teoria/u6-incidentes.html">Ver teoría</a></p></article>
       </div>
     </section>
 

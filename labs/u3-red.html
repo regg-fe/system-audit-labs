@@ -4,9 +4,15 @@
 <body><main class="container">
 <p class="kicker">U3 · Red Team · Fase 2</p>
 <h1>Acceso y autenticación</h1>
-<p><strong>OWASP Top 10:2021:</strong> A01 Broken Access Control, A07 Identification and Authentication Failures. Referencia de actualización: OWASP Top 10:2025.</p>
-<p><strong>Objetivo:</strong> Identificar evidencias de debilidades de control de acceso/autenticación en un entorno controlado y documentar impacto con trazabilidad.</p>
-<section><h2>Requisitos</h2><ul><li>Docker Desktop/Engine instalado.</li><li>Código asignado por el docente (<code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>).</li><li>Puerto local <code>8080</code> disponible.</li></ul></section>
+<p><strong>Objetivo:</strong> Observar, en un entorno controlado, el comportamiento del <em>Portal de Solicitudes Internas</em>, y documentar hipótesis, impacto y recomendaciones sin convertir la guía en una receta de explotación.</p>
+
+<section><h2>Requisitos</h2><ul>
+<li>Docker Desktop/Engine instalado.</li>
+<li>Código asignado por el docente (<code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>).</li>
+<li>Puerto local <code>8080</code> disponible.</li>
+<li>Navegador y terminal para observar la interfaz, respuestas HTTP y <code>logs/app.log</code>.</li>
+</ul></section>
+
 <section><h2>Semilla personalizada (local)</h2>
 <p class="muted">Se genera en tu navegador; no se envía a ningún servidor.</p>
 <input id="student-code" placeholder="SA-U3-G2-E05-K7" style="padding:.5rem;width:100%;max-width:320px">
@@ -20,9 +26,29 @@ docker run --rm -e STUDENT_CODE=&lt;TU_CODIGO&gt; -e STUDENT_SEED=&lt;SEED&gt; -
 <p><strong>STUDENT_CODE:</strong> <code id="out-code">—</code> · <strong>STUDENT_TOKEN:</strong> <code id="out-token">—</code></p>
 <p class="muted"><small>SEED: <code id="out-seed">—</code></small></p>
 </section>
-<section><h2>Guía socrática</h2><ol><li>¿Qué recursos o acciones parecen estar disponibles sin la verificación esperada? ¿Qué evidencia lo respalda?</li><li>¿Qué diferencia observas entre el comportamiento esperado de autorización/autenticación y el observado?</li><li>¿Qué impacto tendría esta falla para confidencialidad, integridad o disponibilidad en un escenario real?</li><li>¿Cómo clasificarías el hallazgo (CWE/CAPEC/CVSS) y por qué?</li><li>¿Qué marco normativo VE/internacional se vería afectado si este escenario manejara datos personales?</li></ol></section>
-<section><h2>Entregable</h2><p>Reporte PDF (REPORTE.md) con ficha operativa, evidencia, clasificación y análisis Red controlado. Incluye <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>. No incluyas exploits funcionales ni pasos weaponizables.</p></section>
-<section><h2>Limpieza</h2><pre><code>docker rm -f $(docker ps -aq --filter "name=lab-u3") 2&gt;/dev/null || true
-docker compose down -v  # si usaste compose</code></pre></section>
-<footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
+
+<section><h2>Guía socrática</h2>
+<p class="muted">Escenario ficticio: Portal de Solicitudes Internas. Rutas observables: <code>/login</code>, <code>/logout</code>, <code>/requests</code>, <code>/requests/&lt;request_ref&gt;</code>, <code>/admin/requests</code>, <code>/health</code>. La semilla personaliza evidencia; no cambia el comportamiento bajo estudio.</p>
+<ol>
+<li><strong>Alcance y trazabilidad:</strong> ¿Qué evidencia mínima capturarías al iniciar el entorno (respuesta de <code>/health</code>, marcas de semilla, estado del servicio) para que tu análisis sea reproducible y atribuible a tu <code>STUDENT_CODE</code>/<code>STUDENT_TOKEN</code>?</li>
+<li><strong>Acceso a recursos propios:</strong> Al observar <code>/requests</code> y <code>/requests/&lt;request_ref&gt;</code>, ¿qué diferencia esperas entre “recurso listado por la interfaz” y “recurso entregado por el servidor”? ¿Qué evidencia te permitiría comparar el comportamiento esperado con el observado sin asumir una conclusión previa?</li>
+<li><strong>Acceso a funciones restringidas:</strong> Ante <code>/admin/requests</code>, ¿qué condición de rol o autorización debería comprobarse del lado servidor? ¿Qué señales en la respuesta, la sesión o <code>logs/app.log</code> ayudan a evaluar esa expectativa?</li>
+<li><strong>Identidad y sesión:</strong> ¿Qué observas en el flujo de <code>/login</code>, los mensajes de error, los atributos de cookie/sesión y los eventos <code>login_success</code>/<code>login_fail</code>? ¿Qué riesgos potenciales sugiere esa evidencia para la gestión de credenciales y sesión?</li>
+<li><strong>Impacto CIA:</strong> Con base solo en la evidencia recolectada, ¿qué impacto plausible podrías describir sobre confidencialidad, integridad o disponibilidad? ¿Qué límite tiene tu afirmación si la evidencia es incompleta?</li>
+<li><strong>Caracterización y prioridad:</strong> Con base en la evidencia, ¿cómo describirías con tus propias palabras el comportamiento observado y su posible causa? ¿Qué factores considerarías para estimar su gravedad y prioridad de atención, y qué incertidumbre quedaría pendiente?</li>
+<li><strong>Cruce normativo:</strong> Si el portal manejara datos personales o administrativos, ¿cómo contrastarías las obligaciones y expectativas de la Ley Especial contra los Delitos Informáticos, la Ley de Infogobierno y el <em>habeas data</em> (CRBV art. 60) con el Convenio de Budapest y GDPR? ¿Qué evidencia del laboratorio sustenta el cruce?</li>
+</ol>
+</section>
+
+<section><h2>Entregable</h2>
+<p>Reporte PDF siguiendo <code>REPORTE.md</code> (Fase 2, extensión Red/Blue). Incluye ficha operativa, alcance, evidencia, análisis, caracterización del riesgo, recomendación y cruce normativo pertinente. Registra <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>.</p>
+<p>En la sección Red, documenta superficie observada, hipótesis, evidencia de impacto controlado y cadena de razonamiento (hecho observado → inferencia → impacto). No incluyas exploits funcionales, payloads ni pasos weaponizables.</p>
+</section>
+
+<section><h2>Limpieza</h2>
+<pre><code>docker compose down -v</code></pre>
+<p class="muted"><small>Detiene y elimina contenedores y volúmenes del laboratorio. Si iniciaste el contenedor sin Compose, usa <code>docker stop</code> y <code>docker rm</code> con su nombre o ID.</small></p>
+</section>
+
+<footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización. Datos ficticios.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
 </main><script src="../assets/seed.js"></script></body></html>
