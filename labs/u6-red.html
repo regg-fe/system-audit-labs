@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U6 Red Team — Logging, SSRF y respuesta</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main class="container">
+<p class="kicker">U6 · Red Team · Fase 2</p>
+<h1>Logging, SSRF y respuesta</h1>
+<p><strong>OWASP Top 10:2021:</strong> A09 Security Logging and Monitoring Failures, A10 Server-Side Request Forgery. Referencia de actualización: OWASP Top 10:2025.</p>
+<p><strong>Objetivo:</strong> Detectar señales de abuso y fallas de observabilidad en un escenario controlado, construyendo un timeline evidenciable.</p>
+<section><h2>Requisitos</h2><ul><li>Docker Desktop/Engine instalado.</li><li>Código asignado por el docente (<code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>).</li><li>Puerto local <code>8083</code> disponible.</li></ul></section>
+<section><h2>Semilla personalizada (local)</h2>
+<p class="muted">Se genera en tu navegador; no se envía a ningún servidor.</p>
+<input id="student-code" placeholder="SA-U3-G2-E05-K7" style="padding:.5rem;width:100%;max-width:320px">
+<input id="lab-id" type="hidden" value="lab-u6">
+<input id="course-salt" type="hidden" value="SA-2026">
+<input id="image-ref" type="hidden" value="<dockerhub-user>/sa-lab-u6:1.0">
+<input id="lab-port" type="hidden" value="8083">
+<p><button id="generate-seed" style="padding:.5rem 1rem">Generar comando</button></p>
+<pre><code id="out-cmd">docker pull <dockerhub-user>/sa-lab-u6:1.0
+docker run --rm -e STUDENT_CODE=&lt;TU_CODIGO&gt; -e STUDENT_SEED=&lt;SEED&gt; -e STUDENT_TOKEN=&lt;TOKEN&gt; -p 8083:8083 <dockerhub-user>/sa-lab-u6:1.0</code></pre>
+<p><strong>STUDENT_CODE:</strong> <code id="out-code">—</code> · <strong>STUDENT_TOKEN:</strong> <code id="out-token">—</code></p>
+<p class="muted"><small>SEED: <code id="out-seed">—</code></small></p>
+</section>
+<section><h2>Guía socrática</h2><ol><li>¿Qué eventos relevantes no están siendo registrados o están incompletos para una investigación?</li><li>¿Qué comportamiento observado sugiere una solicitud anómala o abuso de capacidad del servidor?</li><li>¿Qué timeline puedes reconstruir con la evidencia disponible y qué vacíos quedan?</li><li>¿Cómo clasificarías el riesgo e impacto del hallazgo para negocio y cumplimiento?</li><li>¿Qué información necesitarías solicitar para cerrar los vacíos de evidencia?</li></ol></section>
+<section><h2>Entregable</h2><p>Reporte PDF con timeline, hallazgos, clasificación y vacíos de evidencia. Incluye <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>. No incluyas exploits funcionales ni pasos weaponizables.</p></section>
+<section><h2>Limpieza</h2><pre><code>docker rm -f $(docker ps -aq --filter "name=lab-u6") 2&gt;/dev/null || true
+docker compose down -v  # si usaste compose</code></pre></section>
+<footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
+</main><script src="../assets/seed.js"></script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone — Equipo vs Equipo</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main class="container">
+<p class="kicker">Cierre · Fase 2</p>
+<h1>Capstone: Equipo vs Equipo (Red/Blue)</h1>
+<p>Encuentro controlado entre equipos. Cada equipo despliega su propio software en entorno aislado autorizado por el docente.</p>
+<section><h2>Dinámica</h2>
+<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;border-bottom:1px solid #ccc">Ronda</th><th style="text-align:left;border-bottom:1px solid #ccc">Equipo A</th><th style="text-align:left;border-bottom:1px solid #ccc">Equipo B</th></tr></thead>
+<tbody><tr><td>R1</td><td>Red Team</td><td>Blue Team (defiende su software)</td></tr><tr><td>R2</td><td>Blue Team (defiende su software)</td><td>Red Team</td></tr></tbody></table>
+<p>Gana el equipo con mayor puntaje total R1+R2. Empate: desempata calidad de evidencia y trazabilidad.</p></section>
+<section><h2>ROE mínimo</h2><ul>
+<li>Solo entorno autorizado y controlado; sin sistemas reales/terceros/producción.</li>
+<li>Ventana de tiempo definida; técnicas destructivas/DoS/fuera de alcance prohibidas.</li>
+<li>Evidencia obligatoria: timestamp, captura/log, hash SHA-256.</li>
+<li>Coordinador documenta sorteo, roles, alcance y parada de emergencia.</li></ul></section>
+<section><h2>Puntuación sugerida</h2><ul>
+<li>Red: hallazgo válido evidenciado (+10), clasificación CWE/CVSS/EPSS/SSVC (+5), reporte trazable (+5), custodia (+3), normativo (+2).</li>
+<li>Blue: detección (+10), contención/mitigación (+10), reporte trazable (+5), custodia (+5), normativo (+2).</li>
+<li>Penalización: fuera de alcance/destructivo/sin evidencia (-10).</li></ul></section>
+<section><h2>Entregable</h2><p>PDF por correo con acta de alcance, bitácoras R1/R2, evidencias con hash, clasificación, mitigación, verificación y cruce normativo.</p></section>
+<footer class="muted"><p><a href="../index.html">Volver al catálogo</a></p></footer>
+</main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U5 Blue Team — Configuración, criptografía y componentes</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main class="container">
+<p class="kicker">U5 · Blue Team · Fase 2</p>
+<h1>Configuración, criptografía y componentes</h1>
+<p><strong>OWASP Top 10:2021:</strong> A02 Cryptographic Failures, A05 Security Misconfiguration, A06 Vulnerable and Outdated Components. Referencia de actualización: OWASP Top 10:2025.</p>
+<p><strong>Objetivo:</strong> Definir baseline seguro, plan de parcheo y hardening con verificación y trazabilidad.</p>
+<section><h2>Requisitos</h2><ul><li>Docker Desktop/Engine instalado.</li><li>Código asignado por el docente (<code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>).</li><li>Puerto local <code>8082</code> disponible.</li></ul></section>
+<section><h2>Semilla personalizada (local)</h2>
+<p class="muted">Se genera en tu navegador; no se envía a ningún servidor.</p>
+<input id="student-code" placeholder="SA-U3-G2-E05-K7" style="padding:.5rem;width:100%;max-width:320px">
+<input id="lab-id" type="hidden" value="lab-u5">
+<input id="course-salt" type="hidden" value="SA-2026">
+<input id="image-ref" type="hidden" value="<dockerhub-user>/sa-lab-u5:1.0">
+<input id="lab-port" type="hidden" value="8082">
+<p><button id="generate-seed" style="padding:.5rem 1rem">Generar comando</button></p>
+<pre><code id="out-cmd">docker pull <dockerhub-user>/sa-lab-u5:1.0
+docker run --rm -e STUDENT_CODE=&lt;TU_CODIGO&gt; -e STUDENT_SEED=&lt;SEED&gt; -e STUDENT_TOKEN=&lt;TOKEN&gt; -p 8082:8082 <dockerhub-user>/sa-lab-u5:1.0</code></pre>
+<p><strong>STUDENT_CODE:</strong> <code id="out-code">—</code> · <strong>STUDENT_TOKEN:</strong> <code id="out-token">—</code></p>
+<p class="muted"><small>SEED: <code id="out-seed">—</code></small></p>
+</section>
+<section><h2>Guía socrática</h2><ol><li>¿Qué configuración mínima segura (baseline) propondrías para el servicio observado?</li><li>¿Cómo priorizarías parcheo/remediación usando NIST SP 800-40, CVSS, EPSS y SSVC?</li><li>¿Qué controles de gestión de secretos y criptografía deberían aplicarse en este escenario?</li><li>¿Qué evidencia conservarías para demostrar el estado antes/después del hardening?</li><li>¿Cómo automatizarías o verificarías periódicamente que la configuración segura no se degrada?</li></ol></section>
+<section><h2>Entregable</h2><p>Reporte PDF con baseline, plan de remediación, verificación y cadena de custodia. Incluye <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>. No incluyas exploits funcionales ni pasos weaponizables.</p></section>
+<section><h2>Limpieza</h2><pre><code>docker rm -f $(docker ps -aq --filter "name=lab-u5") 2&gt;/dev/null || true
+docker compose down -v  # si usaste compose</code></pre></section>
+<footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
+</main><script src="../assets/seed.js"></script></body></html>

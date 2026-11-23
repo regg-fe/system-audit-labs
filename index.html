@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoría de Sistemas — Labs Docker</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="kicker">Auditoría de Sistemas · UNEFA</p>
+      <h1>Laboratorios Docker — Fase 2</h1>
+      <p>Entornos controlados para práctica Red/Blue sobre vulnerabilidades OWASP Top 10:2021. <strong>Sin soluciones ni pasos de explotación.</strong></p>
+    </header>
+
+    <section aria-labelledby="como-usar">
+      <h2 id="como-usar">Cómo usar un lab</h2>
+      <ol>
+        <li>Obtén tu código asignado por el docente: <code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>.</li>
+        <li>En la ficha del lab, genera tu semilla local (no se envía a ningún servidor).</li>
+        <li>Ejecuta el comando Docker Hub personalizado.</li>
+        <li>Observa, recopila evidencia y responde la guía socrática.</li>
+        <li>Entrega reporte PDF por correo según <a href="REPORTE.md">REPORTE.md</a>.</li>
+        <li>Limpia el entorno.</li>
+      </ol>
+      <pre><code>docker pull &lt;dockerhub-user&gt;/sa-lab-u3:1.0
+docker run --rm -e STUDENT_CODE=SA-U3-G2-E05-K7 -e STUDENT_SEED=&lt;hash&gt; -e STUDENT_TOKEN=&lt;token&gt; -p 8080:8080 &lt;dockerhub-user&gt;/sa-lab-u3:1.0
+# ... trabajar el lab ...
+docker rm -f &lt;container&gt;  # o docker compose down -v</code></pre>
+    </section>
+
+    <section aria-labelledby="catalogo">
+      <h2 id="catalogo">Catálogo</h2>
+      <div class="labs">
+        <article class="lab-card"><h3>U3 — Acceso y autenticación</h3><p>OWASP A01, A07.</p><p><a href="labs/u3-red.html">Lab 3-Red</a> · <a href="labs/u3-blue.html">Lab 3-Blue</a></p></article>
+        <article class="lab-card"><h3>U4 — Inyección e integridad</h3><p>OWASP A03, A08.</p><p><a href="labs/u4-red.html">Lab 4-Red</a> · <a href="labs/u4-blue.html">Lab 4-Blue</a></p></article>
+        <article class="lab-card"><h3>U5 — Config, crypto y componentes</h3><p>OWASP A02, A05, A06.</p><p><a href="labs/u5-red.html">Lab 5-Red</a> · <a href="labs/u5-blue.html">Lab 5-Blue</a></p></article>
+        <article class="lab-card"><h3>U6 — Logging, SSRF y respuesta</h3><p>OWASP A09, A10.</p><p><a href="labs/u6-red.html">Lab 6-Red</a> · <a href="labs/u6-blue.html">Lab 6-Blue</a></p></article>
+        <article class="lab-card"><h3>Capstone</h3><p>Equipo vs equipo, Red/Blue alternado.</p><p><a href="labs/capstone.html">Ver dinámica</a></p></article>
+      </div>
+    </section>
+
+    <footer class="muted">
+      <p>Uso didáctico en entorno controlado. Prohibido aplicar técnicas contra sistemas reales sin autorización. Datos ficticios/anonimizados.</p>
+    </footer>
+  </main>
+</body>
+</html>
