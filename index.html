@@ -18,14 +18,18 @@
       <h2 id="como-usar">Cómo usar un lab</h2>
       <ol>
         <li>Obtén tu código asignado por el docente: <code>SA-&lt;U&gt;-G&lt;GG&gt;-E&lt;NN&gt;-&lt;CC&gt;</code>.</li>
-        <li>En la ficha del lab, genera tu semilla local (no se envía a ningún servidor).</li>
+        <li>Genera tu semilla local en el <a href="labs/semilla.html">generador central</a> (o desde la ficha del lab); no se envía a ningún servidor.</li>
         <li>Ejecuta el comando Docker Hub personalizado.</li>
         <li>Observa, recopila evidencia y responde la guía socrática.</li>
         <li>Entrega reporte PDF por correo según el <a href="reporte.html">Formato de reporte</a>.</li>
         <li>Limpia el entorno.</li>
       </ol>
-      <pre><code>docker pull &lt;dockerhub-user&gt;/sa-lab-u3:1.0
-docker run --rm -e STUDENT_CODE=SA-U3-G2-E05-K7 -e STUDENT_SEED=&lt;hash&gt; -e STUDENT_TOKEN=&lt;token&gt; -p 8080:8080 &lt;dockerhub-user&gt;/sa-lab-u3:1.0
+      <pre><code># Genera el comando exacto en labs/semilla.html (generador central); U3 requiere perfil.
+docker pull &lt;dockerhub-user&gt;/sa-lab-u3:1.0
+docker run --rm -e STUDENT_CODE=&lt;codigo&gt; -e STUDENT_SEED=&lt;seed&gt; -e STUDENT_TOKEN=&lt;token&gt; \
+  -e LAB_ID=&lt;LAB_ID&gt; -e LAB_TIER=&lt;LAB_TIER&gt; -e LAB_VARIANT=&lt;LAB_VARIANT&gt; \
+  -e LAB_PROFILE_TAG=&lt;LAB_PROFILE_TAG&gt; -e LAB_PROFILE_CK=&lt;LAB_PROFILE_CK&gt; \
+  -p 8080:8080 &lt;dockerhub-user&gt;/sa-lab-u3:1.0
 # ... trabajar el lab ...
 docker rm -f &lt;container&gt;  # o docker compose down -v</code></pre>
     </section>

@@ -50,8 +50,13 @@ Para U3–U6 y Capstone, agregar la ficha operativa y los campos siguientes.
 | Unidad / Lab | U3/U4/U5/U6 — Red/Blue |
 | `STUDENT_CODE` | `SA-...` |
 | `STUDENT_TOKEN` | token generado en `site/` |
+| Perfil asignado (nivel + variante) | p. ej. `BASE-B1` / `base-b1` |
+| `verification_tag` | 64 hex entregado por el docente |
+| `LAB_ID` / `difficulty_tier` / `variant_profile` | marcadores resueltos por `/health` (si aplica) |
 | Imagen Docker / tag | `<dockerhub-user>/sa-lab-uX:1.0` |
 | Fecha / ventana |  |
+
+Registre los marcadores (`STUDENT_CODE`, `STUDENT_TOKEN`, perfil asignado y `verification_tag`, y cuando aplique `LAB_ID`/`difficulty_tier`/`variant_profile`) **tal como los entrega el entorno o el generador central en `site/`**: transcríbalos sin calcularlos ni modificarlos. El perfil asignado por el docente ajusta la superficie o la vía indirecta de observación dentro de la misma causa y de la misma rúbrica de proceso; no identifica por sí solo la superficie bajo estudio.
 
 ### 4.2 Clasificación técnica del hallazgo
 
@@ -151,7 +156,7 @@ Reglas: sin adjetivos vagos; sin especular intención; una afirmación, una evid
 - [ ] No hay soluciones inventadas ni datos sensibles reales.
 
 **Fase 2 Red/Blue**
-- [ ] Incluye `STUDENT_CODE` y `STUDENT_TOKEN`.
+- [ ] Incluye `STUDENT_CODE`, `STUDENT_TOKEN`, perfil asignado y `verification_tag` (y marcadores de `/health` cuando aplique), transcritos tal como los entrega el generador/docente.
 - [ ] Clasifica hallazgos (CWE/CVE/CAPEC/CVSS/EPSS/SSVC) cuando aplique.
 - [ ] Red: impacto evidenciado en entorno controlado, sin receta weaponizable.
 - [ ] Blue: detección, mitigación, verificación y evidencia preservada.

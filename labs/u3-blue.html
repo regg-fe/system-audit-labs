@@ -13,22 +13,15 @@
 <li>Acceso a <code>config/app.conf</code> y <code>logs/app.log</code> del entorno del laboratorio.</li>
 </ul></section>
 
-<section><h2>Semilla personalizada (local)</h2>
-<p class="muted">Se genera en tu navegador; no se envía a ningún servidor.</p>
-<input id="student-code" placeholder="SA-U3-G2-E05-K7" style="padding:.5rem;width:100%;max-width:320px">
-<input id="lab-id" type="hidden" value="lab-u3">
-<input id="course-salt" type="hidden" value="SA-2026">
-<input id="image-ref" type="hidden" value="<dockerhub-user>/sa-lab-u3:1.0">
-<input id="lab-port" type="hidden" value="8080">
-<p><button id="generate-seed" style="padding:.5rem 1rem">Generar comando</button></p>
-<pre><code id="out-cmd">docker pull <dockerhub-user>/sa-lab-u3:1.0
-docker run --rm -e STUDENT_CODE=&lt;TU_CODIGO&gt; -e STUDENT_SEED=&lt;SEED&gt; -e STUDENT_TOKEN=&lt;TOKEN&gt; -p 8080:8080 <dockerhub-user>/sa-lab-u3:1.0</code></pre>
-<p><strong>STUDENT_CODE:</strong> <code id="out-code">—</code> · <strong>STUDENT_TOKEN:</strong> <code id="out-token">—</code></p>
-<p class="muted"><small>SEED: <code id="out-seed">—</code></small></p>
+<section><h2>Semilla y perfil personalizado (local)</h2>
+<p>Genera tu semilla y tu comando en el <a href="semilla.html?lab=u3-blue">generador central</a>: todo se calcula en tu navegador y no se envía a ningún servidor.</p>
+<p class="muted">El docente te asigna el código y el perfil (<code>nivel + variante</code>) junto con su <code>verification_tag</code>. Transcríbelos tal cual en el generador; no los calcules ni los modifiques.</p>
+<p><a href="semilla.html?lab=u3-blue" style="display:inline-block;padding:.5rem 1rem;background:var(--accent);color:#fff;border-radius:6px;text-decoration:none">Generar mi comando</a></p>
+<p class="muted"><small>El generador entrega <code>STUDENT_CODE</code>, <code>STUDENT_SEED</code>, <code>STUDENT_TOKEN</code> y los marcadores de perfil que debes registrar en tu evidencia.</small></p>
 </section>
 
 <section><h2>Guía socrática</h2>
-<p class="muted">Revisa artefactos defensivos: <code>config/app.conf</code>, <code>logs/app.log</code>, respuesta de <code>/health</code> y comportamiento observable de <code>/login</code>, <code>/requests</code>, <code>/requests/&lt;request_ref&gt;</code>, <code>/admin/requests</code>.</p>
+<p class="muted">Revisa artefactos defensivos: <code>config/app.conf</code>, <code>logs/app.log</code>, respuesta de <code>/health</code> y comportamiento observable de <code>/login</code>, <code>/requests</code>, <code>/requests/&lt;request_ref&gt;</code>, <code>/admin/requests</code>. La semilla personaliza la evidencia; el perfil asignado por el docente (<code>nivel + variante</code>) ajusta la superficie o la vía indirecta de observación, sin cambiar la causa bajo estudio (A01/A07) ni la rúbrica de proceso.</p>
 <ol>
 <li><strong>Inventario de evidencia:</strong> ¿Qué artefactos preservarías antes de cualquier cambio (configuración, logs, capturas, metadata)? ¿Cómo registrarías origen, fecha/hora, hash SHA-256 y cadena de custodia para cada uno?</li>
 <li><strong>Detección en logs:</strong> Dados los eventos <code>db_ready</code>, <code>login_success</code>, <code>login_fail</code>, <code>access_request</code>, <code>access_request_list</code>, <code>admin_access</code> y <code>logout</code>, ¿qué secuencias te permitirían reconstruir actividad normal? ¿Qué patrones considerarías sospechosos y qué campos faltan para tener certeza?</li>
@@ -41,7 +34,7 @@ docker run --rm -e STUDENT_CODE=&lt;TU_CODIGO&gt; -e STUDENT_SEED=&lt;SEED&gt; -
 </section>
 
 <section><h2>Entregable</h2>
-<p>Reporte PDF siguiendo <code>REPORTE.md</code> (Fase 2, extensión Red/Blue). Incluye ficha operativa, timeline, evidencia, detección, contención, hardening, verificación, cadena de custodia y cruce normativo pertinente. Registra <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>.</p>
+<p>Reporte PDF siguiendo <code>REPORTE.md</code> (Fase 2, extensión Red/Blue). Incluye ficha operativa, timeline, evidencia, detección, contención, hardening, verificación, cadena de custodia y cruce normativo pertinente. Registra <code>STUDENT_CODE</code> y <code>STUDENT_TOKEN</code>, junto con el perfil asignado y el <code>verification_tag</code> u otros marcadores de evidencia que indique el docente, si aplica.</p>
 <p>En la sección Blue, incluye la regla de detección conceptual, acciones propuestas, verificación y artefactos preservados con hash. No incluyas exploits funcionales, payloads ni pasos weaponizables.</p>
 </section>
 
@@ -51,4 +44,4 @@ docker run --rm -e STUDENT_CODE=&lt;TU_CODIGO&gt; -e STUDENT_SEED=&lt;SEED&gt; -
 </section>
 
 <footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización. Datos ficticios.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
-</main><script src="../assets/seed.js"></script></body></html>
+</main></body></html>

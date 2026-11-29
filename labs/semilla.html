@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de semilla — Laboratorios Docker</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body><main class="container">
+<p class="kicker">Fase 2 · Generador local</p>
+<h1>Generador de semilla y comando</h1>
+<p>Selecciona el laboratorio y transcribe tu código asignado. El comando se construye <strong>solo en tu navegador</strong>; no se envía a ningún servidor.</p>
+<p class="notice"><strong>Privacidad:</strong> Se genera en tu navegador; no se envía a ningún servidor. Usa únicamente datos ficticios/controlados.</p>
+
+<section aria-labelledby="datos">
+<h2 id="datos">Datos de la sesión</h2>
+<p><label for="lab-id">Laboratorio:</label>
+<select id="lab-id" style="padding:.5rem;max-width:100%">
+  <option value="">Selecciona un laboratorio…</option>
+  <option value="lab-u3-red">U3 Red — Acceso y autenticación</option>
+  <option value="lab-u3-blue">U3 Blue — Acceso y autenticación</option>
+  <option value="lab-u4">U4 — Inyección e integridad</option>
+  <option value="lab-u5">U5 — Config, crypto y componentes</option>
+  <option value="lab-u6">U6 — Logging, SSRF y respuesta</option>
+</select></p>
+<p id="lab-notice" class="muted" hidden></p>
+<p><label for="student-code">Código asignado:</label><br>
+<input id="student-code" placeholder="SA-U3-G2-E05-K7" style="padding:.5rem;width:100%;max-width:320px"></p>
+<input id="course-salt" type="hidden" value="SA-2026">
+<input id="image-ref" type="hidden" value="">
+<input id="lab-port" type="hidden" value="">
+
+<div id="profile-inputs" hidden>
+  <h3>Perfil del laboratorio (U3)</h3>
+  <p class="muted">El docente asigna el perfil (p. ej., <code>BASE-B1</code>) y el <code>verification_tag</code> de 64 caracteres hexadecimales; transcríbelos tal cual. El tag no se calcula en el navegador: solo se copia.</p>
+  <p><label for="lab-tier">Tier:</label>
+  <select id="lab-tier" style="padding:.5rem">
+    <option value="">Selecciona el tier…</option>
+    <option value="base">base</option>
+    <option value="guided">guided</option>
+    <option value="advanced">advanced</option>
+  </select>
+  <label for="lab-variant">Variante:</label>
+  <select id="lab-variant" style="padding:.5rem">
+    <option value="">Selecciona la variante…</option>
+    <option value="b1">b1</option>
+    <option value="b2">b2</option>
+    <option value="b3">b3</option>
+  </select></p>
+  <p><label for="lab-profile-tag">verification_tag:</label><br>
+  <input id="lab-profile-tag" placeholder="64 caracteres hexadecimales" style="padding:.5rem;width:100%;max-width:520px"></p>
+</div>
+
+<p><button id="generate-seed" style="padding:.5rem 1rem" disabled>Generar comando</button></p>
+</section>
+
+<section aria-labelledby="salida">
+<h2 id="salida">Salida</h2>
+<pre><code id="out-cmd"># Selecciona un laboratorio y genera el comando.</code></pre>
+<p><strong>STUDENT_CODE:</strong> <code id="out-code">—</code> · <strong>STUDENT_TOKEN:</strong> <code id="out-token">—</code></p>
+<p class="muted"><small>SEED: <code id="out-seed">—</code></small></p>
+<div id="profile-outputs" hidden>
+  <p><strong>Tier:</strong> <code id="out-tier">—</code> · <strong>Variante:</strong> <code id="out-variant">—</code></p>
+  <p><strong>LAB_PROFILE_TAG:</strong> <code id="out-profile-tag">—</code></p>
+  <p><strong>LAB_PROFILE_CK:</strong> <code id="out-profile-ck">—</code></p>
+</div>
+<p class="muted"><small>Selecciona y copia el bloque anterior; no lo modifiques salvo el código asignado.</small></p>
+</section>
+
+<footer class="muted"><p>Entorno controlado y didáctico. Prohibido aplicar técnicas contra sistemas reales sin autorización. Datos ficticios.</p><p><a href="../index.html">Volver al catálogo</a></p></footer>
+</main>
+<script src="../assets/seed.js"></script>
+<script>
+(function () {
+  'use strict';
+  var LAB_CONFIG = {
+    'lab-u3-red':  { image: '<dockerhub-user>/sa-lab-u3:1.0', port: '8080', profiled: true },
+    'lab-u3-blue': { image: '<dockerhub-user>/sa-lab-u3:1.0', port: '8080', profiled: true },
+    'lab-u4':      { image: '<dockerhub-user>/sa-lab-u4:1.0', port: '8081', profiled: false },
+    'lab-u5':      { image: '<dockerhub-user>/sa-lab-u5:1.0', port: '8082', profiled: false },
+    'lab-u6':      { image: '<dockerhub-user>/sa-lab-u6:1.0', port: '8083', profiled: false }
+  };
+
+  var labSelect = document.getElementById('lab-id');
+  var imageRef = document.getElementById('image-ref');
+  var labPort = document.getElementById('lab-port');
+  var btn = document.getElementById('generate-seed');
+  var profileInputs = document.getElementById('profile-inputs');
+  var profileOutputs = document.getElementById('profile-outputs');
+  var notice = document.getElementById('lab-notice');
+
+  function hasLab(value) {
+    return Object.prototype.hasOwnProperty.call(LAB_CONFIG, value);
+  }
+
+  // Acepta tanto 'lab-u3-red' (id interno) como 'u3-red' (ej. del enunciado).
+  function normalize(value) {
+    if (!value) return '';
+    value = String(value).toLowerCase();
+    if (hasLab(value)) return value;
+    if (hasLab('lab-' + value)) return 'lab-' + value;
+    return '';
+  }
+
+  function applyLab(lab) {
+    var cfg = LAB_CONFIG[lab];
+    if (!cfg) {
+      btn.disabled = true;
+      imageRef.value = '';
+      labPort.value = '';
+      profileInputs.hidden = true;
+      profileOutputs.hidden = true;
+      return;
+    }
+    imageRef.value = cfg.image;
+    labPort.value = cfg.port;
+    profileInputs.hidden = !cfg.profiled;
+    profileOutputs.hidden = !cfg.profiled;
+    btn.disabled = false;
+  }
+
+  labSelect.addEventListener('change', function () {
+    notice.hidden = true;
+    applyLab(labSelect.value);
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var requested = new URLSearchParams(window.location.search).get('lab');
+    var resolved = normalize(requested);
+    if (resolved) {
+      labSelect.value = resolved;
+      applyLab(resolved);
+    } else if (requested) {
+      notice.textContent = 'El laboratorio «' + requested + '» no está disponible en este generador. Selecciona uno de la lista.';
+      notice.hidden = false;
+      applyLab('');
+    } else {
+      applyLab('');
+    }
+  });
+})();
+</script>
+</body></html>
